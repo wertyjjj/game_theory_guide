@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>賽局理論完整導讀</title>
+<meta name="claude:search" content="一份整合版賽局理論學習筆記與跨學科知識地圖，從理性與效用的數學基礎、解概念階梯、12個生活與商業實戰法則，到四大進階分支、行為經濟學、19個跨界方法論與FinTech/AI論文研究設計與引用理論的方法。每節可標記已讀，閱讀進度自動保存。黑白灰配黃色重點的簡潔學術排版，像一本附公式與文獻的教科書導讀。">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#141414,#ecebe6);--mute:light-dark(#5b5b57,#a9a8a1);--plane:light-dark(#d8d8d4,#2b2b29);--soft:light-dark(#f1f1ee,#222220);--acc:#ffe600;--accink:#141414;--line:light-dark(#c9c9c4,#3a3a37)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 "Hanken Grotesk","Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+h1,h2,h3,h4{line-height:1.15;font-weight:700;margin:0}
+h2{font-size:clamp(26px,4vw,38px);margin:0 0 14px}h3{font-size:21px;margin:30px 0 8px}h4{font-size:17px;margin:18px 0 4px}
+p{margin:8px 0}a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:12px 0}th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:var(--plane);font-weight:700}
+mark{background:var(--acc);color:var(--accink);padding:0 3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;color:var(--mute);font-weight:700}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.hero{background:var(--plane);padding:40px 0 34px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:30px;align-items:center}
+.hero h1{font-size:clamp(32px,5.4vw,52px);line-height:1.05}
+.hero .lead{font-size:18px;max-width:34em}
+.hero svg{width:100%;height:auto;display:block}
+.prog{margin-top:18px;max-width:420px}
+.bar{height:12px;background:var(--bg);border:1px solid var(--ink)}
+.bar i{display:block;height:100%;width:0;background:var(--acc);border-right:1px solid var(--ink);transition:width .3s}
+.status{font-size:13.5px;color:var(--mute);margin-top:6px}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="hero">
+ <div class="wrap">
+  <div>
+   <h1>賽局理論完整導讀：從均衡到論文設計</h1>
+   <p class="lead">賽局理論研究「你的結果取決於別人怎麼做」時的最佳決策。整份導讀的主線只有一條：<mark>先學會經典賽局的假設與解概念，再看每個進階分支放寬了哪一條假設</mark>，論文的理論貢獻通常就藏在那條被放寬的假設裡。</p>
+   <div class="prog">
+    <div class="bar" aria-hidden="true"><i id="pbar"></i></div>
+    <div class="status" id="status">閱讀進度：載入中…</div>
+   </div>
+  </div>
+  <svg viewBox="0 0 560 400" role="img" aria-label="經典賽局的三大假設與五個分支的關係圖">
+   <style>.t{font:600 15px "Noto Sans TC",sans-serif;fill:currentColor}.s{font:400 12.5px "Noto Sans TC",sans-serif;fill:currentColor;opacity:.75}.bx{fill:var(--bg);stroke:currentColor;stroke-width:1.5}.ln{stroke:currentColor;stroke-width:1.5;fill:none}</style>
+   <rect x="170" y="160" width="220" height="80" fill="#ffe600" stroke="currentColor" stroke-width="2"/>
+   <text x="280" y="192" text-anchor="middle" style="font:700 17px 'Noto Sans TC',sans-serif;fill:#141414">經典非合作賽局</text>
+   <text x="280" y="216" text-anchor="middle" style="font:400 12.5px 'Noto Sans TC',sans-serif;fill:#141414">完全理性・資訊對稱・各自行動</text>
+   <path class="ln" d="M210 160 L130 100M350 160 L430 100M210 240 L130 300M350 240 L430 300"/>
+   <rect class="bx" x="20" y="40" width="220" height="62"/><text class="t" x="130" y="66" text-anchor="middle">不完全資訊賽局</text><text class="s" x="130" y="88" text-anchor="middle">放寬：資訊對稱</text>
+   <rect class="bx" x="320" y="40" width="220" height="62"/><text class="t" x="430" y="66" text-anchor="middle">合作賽局</text><text class="s" x="430" y="88" text-anchor="middle">放寬：禁止結盟與契約</text>
+   <rect class="bx" x="20" y="298" width="220" height="62"/><text class="t" x="130" y="324" text-anchor="middle">演化賽局</text><text class="s" x="130" y="346" text-anchor="middle">放寬：無限計算能力</text>
+   <rect class="bx" x="320" y="298" width="220" height="62"/><text class="t" x="430" y="324" text-anchor="middle">行為賽局</text><text class="s" x="430" y="346" text-anchor="middle">放寬：自利與無限層共同知識</text>
+   <text class="s" x="280" y="135" text-anchor="middle">加上「設計規則」→ 機制設計</text>
+   <text class="s" x="280" y="275" text-anchor="middle">應用於 FinTech・AI 論文</text>
+  </svg>
+ </div>
+</header>
+
+<style>
+nav.toc{position:static;background:var(--bg);border-bottom:2px solid var(--ink)}
+nav.toc .wrap{display:flex;gap:6px;padding-block:8px}
+nav.toc a{text-decoration:none;padding:8px 12px;font-weight:500;font-size:14.5px;white-space:nowrap;border:1px solid transparent}
+nav.toc a.done{border-color:var(--ink)}nav.toc a:hover,nav.toc a:focus-visible{background:var(--acc);color:var(--accink)}
+@media(min-width:900px){nav.toc{position:sticky;top:0;z-index:5}}
+</style>
+<nav class="toc"><div class="wrap scroll" id="toc">
+ <a href="#basics">1 基礎</a><a href="#ladder">2 解概念</a><a href="#rules">3 十二法則</a><a href="#branches">4 進階分支</a><a href="#discipline">5 學科與行為經濟</a><a href="#methods">6 十九方法論</a><a href="#papers">7 論文設計</a><a href="#cite">8 引用理論</a><a href="#books">9 書單</a>
+</div></nav>
+
+<style>
+section.part{padding:44px 0;border-bottom:1px solid var(--line)}
+section.part:nth-of-type(even){background:var(--soft)}
+.head{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.head .no{font-size:14px;color:var(--mute);font-weight:500}
+button.rd{font:500 15px inherit;font-family:inherit;min-height:44px;padding:0 16px;background:var(--bg);color:var(--ink);border:1.5px solid var(--ink);cursor:pointer}
+button.rd[aria-pressed=true]{background:var(--acc);color:var(--accink)}
+button.rd:focus-visible,nav a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.intro{font-size:17.5px;max-width:46em}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px}
+.eq{overflow-x:auto;padding:10px 14px;margin:10px 0;background:var(--bg);border-inline-start:4px solid var(--acc)}
+.note{border:1.5px solid var(--ink);padding:10px 14px;margin:12px 0;background:var(--bg)}
+.note b:first-child{background:var(--acc);color:var(--accink);padding:0 4px;margin-inline-end:4px}
+ul,ol{padding-inline-start:1.3em;margin:6px 0}li{margin:3px 0}
+.ref{color:var(--mute);font-size:14.5px}
+</style>
+
+<section class="part" id="basics"><div class="wrap">
+ <div class="head"><div><div class="no">第1部分</div><h2>基礎：構成賽局的要素與背後的數學假設</h2></div><button class="rd" data-s="basics" aria-pressed="false">標記已讀</button></div>
+ <p class="intro">賽局理論的每個結論都建立在三個前提上：偏好可以用效用函數表示、每個人最大化期望效用、「大家都理性」是共同知識。放寬任何一個，就得到第4部分的進階分支。</p>
+
+ <div class="cols">
+ <div>
+ <h3>四個基本要素</h3>
+ <ul>
+  <li><b>參與者（Players）</b>：做出決策的個體、企業或機構，記為集合N。</li>
+  <li><b>策略（Strategies）</b>：每位參與者可選的行動方案集合S<sub>i</sub>。在序列賽局中，策略是一份「完整行動計畫」，連實際不會走到的節點也要指定做什麼，這是理解不可信威脅的關鍵。</li>
+  <li><b>報酬（Payoffs）</b>：依所有人的策略組合決定的效用u<sub>i</sub>(s)。注意是<b>效用</b>而非金額。</li>
+  <li><b>資訊結構（Information）</b>：決策時知道對手的哪些行動、偏好與報酬。</li>
+ </ul>
+ </div>
+ <div>
+ <h3>三個分類維度</h3>
+ <ul>
+  <li><b>同時 vs. 序列</b>：同時賽局（剪刀石頭布、密封投標）用報酬矩陣分析；序列賽局（西洋棋、市場先進入者與後進者）用賽局樹，搭配<b>逆向歸納法</b>從最後一步往回推。</li>
+  <li><b>單次 vs. 重複</b>：單次囚徒困境中背叛是唯一均衡；無限次重複且雙方夠重視未來時，合作可以成為均衡之一（第3部分05）。</li>
+  <li><b>完全 vs. 不完全資訊</b>：一方擁有私人資訊時，賽局延伸出<b>訊號發射</b>與<b>資訊甄別</b>。</li>
+ </ul>
+ </div>
+ </div>
+
+ <h3>期望效用：矩陣裡的數字是什麼</h3>
+ <p>von Neumann與Morgenstern（1944）證明：只要偏好滿足完備性、遞移性、連續性與獨立性四條公理，就存在效用函數u，使人對彩券L的偏好等同於比較期望效用：</p>
+ <div class="eq">$$U(L)=\sum_k p_k\,u(x_k)$$</div>
+ <p>兩個論文上的含意：效用只在正仿射轉換（a·u+b，a&gt;0）下唯一，所以矩陣數字可以整體縮放但不能任意改排序；若你的模型主角有損失趨避（第5部分前景理論），這條公式不再適用，必須明說改用哪種偏好。</p>
+
+ <h3>理性與共同知識</h3>
+ <p><b>理性</b>：給定對他人行動的信念，選期望效用最大的行動。<b>共同知識</b>：我知道X、你知道X、我知道你知道X……無限層下去（Aumann, 1976）。「理性是共同知識」才能推出重複剔除劣勢策略與逆向歸納；行為賽局的k層次思考，正是把這個無限層截斷成有限層。</p>
+
+ <h3>兩種表示法與兩個容易混淆的詞</h3>
+ <table class="stack"><thead><tr><th>表示法</th><th>適用</th><th>組成</th><th>典型解法</th></tr></thead><tbody>
+  <tr><td>策略型（報酬矩陣）</td><td>同時行動</td><td>參與者N、策略集S<sub>i</sub>、報酬u<sub>i</sub>(s)</td><td>劣勢策略剔除、納許均衡</td></tr>
+  <tr><td>擴展型（賽局樹）</td><td>序列行動</td><td>決策節點、行動順序、資訊集、終點報酬</td><td>逆向歸納、子賽局完美均衡</td></tr>
+ </tbody></table>
+ <p><b>資訊集</b>內的節點，行動者分不出自己在哪一個；用它可以把同時行動畫成樹。<b>完全資訊</b>（complete）指報酬函數是共同知識；<b>完美資訊</b>（perfect）指每個資訊集只有一個節點、看得到之前所有行動。西洋棋是完美資訊，密封投標不是。</p>
+ <p>最佳回應是給定對手策略時，使自己效用最大的策略集合：</p>
+ <div class="eq">$$BR_i(s_{-i})=\arg\max_{s_i\in S_i}u_i(s_i,s_{-i})$$</div>
+</div></section>
+
+<style>
+.ladder{display:grid;gap:8px;margin:16px 0}
+.step{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr) minmax(0,1.2fr);gap:14px;padding:12px 14px;background:var(--bg);border:1px solid var(--line)}
+.step b{font-size:16.5px}.step .w{color:var(--mute);font-size:14px}
+.step:nth-child(1){margin-inline-end:24%}.step:nth-child(2){margin-inline-end:20%}.step:nth-child(3){margin-inline-end:16%;border-color:var(--ink)}.step:nth-child(4){margin-inline-end:12%}.step:nth-child(5){margin-inline-end:8%}.step:nth-child(6){margin-inline-end:4%}.step:nth-child(7){margin-inline-end:0}
+@media(max-width:700px){.step{grid-template-columns:minmax(0,1fr);gap:2px;margin-inline-end:0!important}}
+</style>
+<section class="part" id="ladder"><div class="wrap">
+ <div class="head"><div><div class="no">第2部分</div><h2>解概念階梯：論文必須說清楚用的是哪一種均衡</h2></div><button class="rd" data-s="ladder" aria-pressed="false">標記已讀</button></div>
+ <p class="intro">解概念是「預測理性玩家怎麼玩」的規則。越往下越精煉（排除越多不合理的均衡），也適用越複雜的資訊結構。</p>
+ <div class="ladder">
+  <div class="step"><b>優勢策略均衡</b><span>不論對手怎麼做，每人都有一個最好的策略</span><span class="w">同時、完全資訊</span></div>
+  <div class="step"><b>重複剔除嚴格劣勢策略</b><span>理性為共同知識下，逐輪刪除永遠較差的策略</span><span class="w">Bernheim（1984）、Pearce（1984）</span></div>
+  <div class="step"><b>納許均衡（NE）</b><span>每人的策略都是對他人策略的最佳回應</span><span class="w">Nash（1950, 1951）</span></div>
+  <div class="step"><b>子賽局完美均衡（SPNE）</b><span>在每個子賽局都是NE，排除不可信威脅</span><span class="w">Selten（1965, 1975）</span></div>
+  <div class="step"><b>貝氏納許均衡（BNE）</b><span>對「類型」有共同先驗，每種類型最大化期望效用</span><span class="w">Harsanyi（1967–68）</span></div>
+  <div class="step"><b>完美貝氏均衡（PBE）</b><span>策略在信念下序列理性，信念依貝氏法則更新</span><span class="w">Kreps &amp; Wilson（1982）</span></div>
+  <div class="step"><b>直覺標準等精煉</b><span>排除依賴「不合理路徑外信念」的PBE</span><span class="w">Cho &amp; Kreps（1987）</span></div>
+ </div>
+
+ <h3>納許均衡：定義、存在性與效率</h3>
+ <div class="eq">$$u_i(s_i^*,s_{-i}^*)\ge u_i(s_i,s_{-i}^*)\quad\forall s_i\in S_i,\ \forall i$$</div>
+ <ul>
+  <li><b>直覺</b>：互為最佳回應；在對手策略不變的前提下，沒人能靠單方面改變策略得到更高報酬。</li>
+  <li><b>存在性</b>：Nash用Kakutani不動點定理證明，任何有限賽局至少有一個納許均衡，但可能是混合策略。這是NE成為通用工具的原因。</li>
+  <li><b>效率</b>：NE與帕雷托效率無關，也不保證唯一。囚徒困境的NE被帕雷托支配。</li>
+ </ul>
+
+ <h3>混合策略：你的機率是用來讓對手無差異的</h3>
+ <p>猜硬幣（Matching Pennies）沒有純策略均衡，唯一均衡是雙方各以1/2混合。計算原則反直覺：<mark>選機率是為了讓對手在各選項間無差異</mark>，而不是讓自己最好。查稅、抽查、PK罰球都是應用；Chiappori、Levitt與Groseclose（2002）及Palacios-Huerta（2003）用足球PK資料檢驗過這個預測。</p>
+
+ <h3>子賽局完美與不完全資訊</h3>
+ <p>同一個序列賽局常有多個NE，其中一些靠「不可信威脅」支撐。Selten要求策略在每一個子賽局都構成NE，在有限完美資訊賽局中這等同逆向歸納的結果。</p>
+ <p>當你不知道對手的報酬，Harsanyi的做法是讓虛擬玩家「自然」先抽出每人的<b>類型</b>θ，類型分配為共同知識，每人只看到自己的類型。這把不完全資訊轉成不完美資訊，拍賣、訊號、機制設計全部建立在這個轉換上。</p>
+ <p>PBE由「序列理性」與「信念一致」組成：在均衡路徑上信念依貝氏法則更新；路徑外（機率0的事件）貝氏法則沒有定義，信念可「任意」設定，因此需要精煉。寫訊號模型論文時，審稿人最常追問的就是路徑外信念怎麼設、為什麼合理。</p>
+</div></section>
+
+<style>
+.rule{padding:22px 0;border-top:1.5px solid var(--ink)}
+.rule h3{margin-top:0}
+.rule .case{background:var(--bg);border:1px solid var(--line);padding:10px 14px;margin:10px 0}
+.rule .case::before{content:"情境";display:inline-block;font-weight:700;font-size:13px;margin-inline-end:8px;padding:0 6px;background:var(--plane)}
+.tier{font-size:22px;margin:36px 0 6px;padding:8px 0;border-bottom:4px solid var(--acc);display:inline-block}
+.mx{max-width:520px}.mx td,.mx th{text-align:center}
+</style>
+<section class="part" id="rules"><div class="wrap">
+ <div class="head"><div><div class="no">第3部分</div><h2>生活與商業中的12個實戰法則</h2></div><button class="rd" data-s="rules" aria-pressed="false">標記已讀</button></div>
+ <p class="intro">整理自「杯米看盤中」貼文案例，並逐一對照理論。每則依「情境→理論→模型與條件→文獻→論文切入點」排列；需要特別注意的建模細節，直接標在該則。</p>
+
+ <div class="tier">層次一：經典模型——理解局勢與互動結構</div>
+
+ <article class="rule"><h3>01 在做出決策前，先理解自己身處什麼遊戲</h3>
+  <p class="case">爭取加薪時多數人想的是「我這麼努力，你應該幫我加薪」。但老闆在意的是加薪能帶來什麼、不加薪你會不會離職、找替代人選的成本多高。證明不可替代性，比強調辛苦更有效。</p>
+  <p><b>理論對應</b>：建立賽局的參與者與報酬函數。</p>
+  <p><b>模型</b>：老闆的報酬可寫為u<sub>B</sub> = 產出 − 薪資 − Pr(離職)×替換成本（招募與訓練）。你能影響的不是老闆的同理心，而是Pr(離職)與替換成本兩個參數；證明不可替代，本質上是讓「不加薪導致離職」的損失大於加薪成本。賽局結果對參數與「誰先動、誰知道什麼」極度敏感，同樣的參與者換成序列行動或加入私人資訊，均衡可能完全不同。</p>
+  <p><b>論文切入點</b>：模型章節的第一個任務，是說服審稿人賽局結構貼近現實。用一張表列出參與者、行動、時序、資訊、報酬，並逐項說明依據（制度、法規、資料）。</p>
+ </article>
+
+ <article class="rule"><h3>02 囚徒困境：個體理性不等於集體理性</h3>
+  <p class="case">兩家便當店原本都賣100元，一家擔心客源流失降到80元，另一家被迫跟進，來客量沒大變，兩家利潤卻都變少。科技巨頭的AI Capex競賽也常被這樣類比：沒人敢脫隊，持續擴大投資卻未必對整體最有利。</p>
+  <p><b>理論對應</b>：優勢策略均衡與無效率結果。</p>
+  <table class="mx"><thead><tr><th>甲＼乙</th><th>維持100元</th><th>降價80元</th></tr></thead><tbody>
+   <tr><th>維持100元</th><td>(R,R)=(3,3)</td><td>(S,T)=(0,5)</td></tr>
+   <tr><th>降價80元</th><td>(T,S)=(5,0)</td><td>(P,P)=(1,1)</td></tr>
+  </tbody></table>
+  <p><b>條件</b>：T &gt; R &gt; P &gt; S。只要這個排序成立，「降價」就是嚴格優勢策略，(降價,降價)是唯一NE，且被(維持,維持)帕雷托支配。</p>
+  <p class="ref">文獻：Flood與Dresher在RAND（1950）設計實驗，Tucker命名；產業組織對應Bertrand價格競爭。</p>
+  <div class="note"><b>建模提醒</b>不是所有「大家都不好」的局面都是囚徒困境。AI Capex也可能是協調賽局或軍備競賽（有先行者優勢、網路效應），論文中必須先用報酬排序證明它滿足T &gt; R &gt; P &gt; S。</div>
+  <p><b>論文切入點</b>：銀行手續費、券商零佣金、支付補貼戰，可用產業資料檢驗「價格戰後利潤下降但市占不變」。</p>
+ </article>
+
+ <article class="rule"><h3>03 納許均衡：穩定的狀態，不代表是最好的狀態</h3>
+  <p class="case">公司裡願意多付出的員工沒有獲得更好報酬，反而承擔更多責任，久而久之大家都「少做少錯」，公司陷入穩定卻糟糕的狀態。</p>
+  <p><b>理論對應</b>：納許均衡的「無單方面偏離誘因」。</p>
+  <p><b>模型</b>：若努力成本c &gt; 0而制度對努力的邊際報酬為0，「少做」對每人都是最佳回應。任何單一員工率先努力只換來更多工作量，沒人有誘因改變現狀。多重均衡時，哪一個會出現取決於歷史、預期與聚點（第6部分#15）。</p>
+  <div class="note"><b>兩條路</b>打破劣質均衡：一是改報酬（機制設計，見08），二是改預期，讓群體在多重均衡間移動（協調、承諾、聚點）。兩者是不同的政策工具。</div>
+ </article>
+
+ <article class="rule"><h3>04 獵鹿賽局：有些合作失敗，不是因為自私，而是缺乏信任</h3>
+  <p class="case">與朋友約好一起辭職創業，能力互補，但你擔心自己辭職後朋友反悔，對方也這樣想。結果兩人都想創業，卻因不確定對方是否認真，最後都繼續上班。</p>
+  <p><b>理論對應</b>：具有兩個純策略NE的協調賽局。</p>
+  <table class="mx"><thead><tr><th>甲＼乙</th><th>獵鹿（創業）</th><th>抓兔（上班）</th></tr></thead><tbody>
+   <tr><th>獵鹿（創業）</th><td>(4,4)</td><td>(0,3)</td></tr>
+   <tr><th>抓兔（上班）</th><td>(3,0)</td><td>(3,3)</td></tr>
+  </tbody></table>
+  <p><b>關鍵門檻</b>：(鹿,鹿)是<b>報酬支配</b>均衡，(兔,兔)往往是<b>風險支配</b>均衡。設你相信對方獵鹿的機率為p，獵鹿期望值4p、抓兔為3，<mark>p &gt; 3/4你才會獵鹿</mark>。與囚徒困境不同，這裡沒人想背叛，只要信任高於門檻，合作就會發生；可信承諾（Credible Commitment）就是用來提高p的工具。</p>
+  <p class="ref">文獻：Harsanyi &amp; Selten（1988）提出風險支配；Van Huyck、Battalio與Beil（1990）實驗顯示人群常收斂到風險支配均衡。</p>
+  <p><b>論文切入點</b>：銀行間資料共享聯盟、開放銀行API標準採用，可檢驗「降低單方投入損失（政府補助、對賭條款）是否提高參與率」。</p>
+ </article>
+
+ <div class="tier">層次二：時間維度與資訊博弈——看穿對手的真實意圖</div>
+
+ <article class="rule"><h3>05 重複賽局：不要為了贏一次，而輸掉未來所有機會</h3>
+  <p class="case">夜市攤販覺得觀光客一輩子只來一次，可能多收一點；社區店家面對每週回訪的常客，不會為多賺幾百塊失去長期客源。</p>
+  <p><b>理論對應</b>：重複賽局與無名氏定理（Folk Theorem）。</p>
+  <p><b>模型</b>：無限重複的囚徒困境，每期貼現因子δ。採「冷酷觸發」（一旦對方背叛就永遠背叛）時，合作可持續的條件是：</p>
+  <div class="eq">$$\frac{R}{1-\delta}\ge T+\frac{\delta P}{1-\delta}\iff\delta\ge\frac{T-R}{T-P}$$</div>
+  <p>用02的數字，δ ≥ (5−3)/(5−1) = 0.5。δ可解讀為耐心，也可解讀為「下一期仍會互動的機率」：觀光區δ小，社區店δ大。</p>
+  <ul>
+   <li><b>無名氏定理</b>：δ夠高時，任何讓每人都高於其最低保證報酬（minmax）的可行報酬，都能成為SPNE。合作可能，但均衡多到預測力下降。</li>
+   <li><b>有限次重複</b>且已知終點時，逆向歸納會推出每期都背叛；合作要靠無限期、不確定終點或聲譽（Kreps, Milgrom, Roberts &amp; Wilson, 1982）。</li>
+   <li>Axelrod（1984）的電腦競賽中，一報還一報（Tit-for-Tat）勝出。</li>
+  </ul>
+  <p class="ref">文獻：Friedman（1971）；Fudenberg &amp; Maskin（1986）。</p>
+  <p><b>論文切入點</b>：平台評價系統、P2P重複借款人、供應鏈金融長期關係，可檢驗「預期互動次數越高，違約越少」。</p>
+ </article>
+
+ <article class="rule"><h3>06 逆向歸納法：不要只看眼前，要從結果往回想</h3>
+  <p class="case">老闆威脅「KPI沒達標就請你回家」。但資遣要付資遣費、短期出現人力缺口，加上你的工作難以取代，這個威脅未必會被執行。</p>
+  <p><b>理論對應</b>：子賽局完美納許均衡與不可信威脅。</p>
+  <p><b>模型</b>：進入嚇阻賽局。新進者先決定進入與否，在位者再決定「打價格戰」或「容納」。若價格戰對在位者的報酬低於容納，「你進來我就打」是不可信威脅，SPNE是（進入，容納）。評估威脅不能只聽對方說什麼，要推演事情真的發生時，執行威脅是否符合對方的最佳利益。</p>
+  <p><b>如何讓威脅變可信</b>：事前投入不可回收的成本（產能、合約條款、公開承諾），改變自己在末端節點的報酬。這是Schelling（1960）承諾理論與Dixit（1980）產能嚇阻的核心。</p>
+  <p><b>論文切入點</b>：監理罰則是否可信（執法成本 vs. 罰款）、央行前瞻指引的可信度。</p>
+ </article>
+
+ <article class="rule"><h3>07 資訊不對稱：不要只相信對方說了什麼，要看他做了什麼</h3>
+  <p class="case">感情中一個人每天說很愛你，卻不願付出時間、履行承諾或尊重你的感受。資訊不對稱時，可驗證的行為比無法驗證的承諾可靠。</p>
+  <p><b>理論對應</b>：Spence的訊號發射理論與廉價談話。</p>
+  <ul>
+   <li><b>訊號發射（Spence, 1973）</b>：高能力者與低能力者取得學歷的<b>邊際成本不同</b>，因此存在分離均衡，只有高能力者願意付出代價取得訊號。關鍵不是「訊號貴」，而是「對不同類型的人貴的程度不同」（單交叉性質）。</li>
+   <li><b>廉價談話（Crawford &amp; Sobel, 1982）</b>：說話沒有成本時，能傳遞多少資訊取決於雙方利益是否一致。利益越接近，可信資訊越多；差距越大，只能傳遞越粗的區間訊息。</li>
+  </ul>
+  <div class="note"><b>重點</b>廉價談話並非完全無用，它的可信度隨利益衝突遞減。</div>
+  <p><b>論文切入點</b>：ESG揭露、公司自願揭露預測、加密專案白皮書，可檢驗「可驗證、有成本的揭露」是否比文字宣稱更能影響價格。</p>
+ </article>
+
+ <article class="rule"><h3>10 贏家的詛咒：有時候贏了競爭，卻輸了結果</h3>
+  <p class="case">三人競標古董，A出900萬、B出1,050萬、C出1,300萬得標，事後發現市值只有1,000萬，C多付了300萬。你能勝出，恰恰是因為你比其他人更高估它。</p>
+  <p><b>理論對應</b>：共同價值拍賣中的贏家詛咒。</p>
+  <p><b>模型</b>：標的真實價值V對所有人相同，每人收到帶雜訊的訊號s<sub>i</sub> = V + ε<sub>i</sub>。理性競標者應計算：</p>
+  <div class="eq">$$E[V\mid s_i,\ s_i\ \text{為最高訊號}]&lt;E[V\mid s_i]$$</div>
+  <p><mark>「我贏了」本身就是壞消息</mark>，代表其他人的訊號都比我低。競標人數越多，修正幅度越大。常見於企業併購溢價與金融市場追高。</p>
+  <p class="ref">文獻：Capen、Clapp與Campbell（1971）以墨西哥灣油田租約首度提出；Milgrom &amp; Weber（1982）關聯價值模型；Thaler（1988）綜述。</p>
+  <div class="note"><b>用語</b>Bid Shading一般指第一價格拍賣中出價低於自身估值以保留利潤（私有價值下也會發生）；贏家詛咒的對策是「以得標為條件的估值調整」。兩者會同時存在，論文中需分開說明。</div>
+  <p><b>論文切入點</b>：IPO認購、併購後長期報酬、NFT拍賣，可檢驗「競標者越多，得標者事後報酬越差」。</p>
+ </article>
+
+ <div class="tier">層次三：機制設計與高階策略——跳脫框架與掌握主動權</div>
+
+ <article class="rule"><h3>08 誘因設計：與其改變人性，不如改變制度</h3>
+  <p class="case">分組報告若同組同分，有人就會渾水摸魚；依實際貢獻給分，偷懶誘因就下降。當一群人不斷做出你不希望的行為，先檢查制度是否正在獎勵這些行為。</p>
+  <p><b>理論對應</b>：機制設計（逆向賽局理論）與誘因相容。</p>
+  <ul>
+   <li><b>問題形式</b>：設計者不知道參與者的類型θ，要設計規則，使自利行為剛好達成設計者目標。兩個約束：<b>誘因相容</b>（IC，說真話對自己最好）、<b>參與約束</b>（IR，參與不比不參與差）。</li>
+   <li><b>顯示原理</b>：任何機制能實現的結果，都能由一個「直接要求回報類型、且說真話是均衡」的機制實現，設計者只需在IC機制中搜尋。</li>
+   <li><b>搭便車</b>：Holmström（1982）〈Moral Hazard in Teams〉證明團隊產出若完全分配給成員，通常無法同時達到預算平衡與效率。</li>
+  </ul>
+  <p class="ref">文獻：Hurwicz、Maskin、Myerson（2007年諾貝爾經濟學獎）。</p>
+  <p><b>論文切入點</b>：聯邦學習資料貢獻報酬、推薦獎金設計、UBI車險定價，都是IC與IR約束下的最佳化。</p>
+ </article>
+
+ <article class="rule"><h3>09 BATNA：真正的籌碼，來自你擁有多少選擇</h3>
+  <p class="case">兩位能力相同的員工爭取加薪，A沒有存款也沒有其他機會；B有一年生活預備金和其他公司Offer。B真的有能力拒絕不合理條件，因此籌碼更好。</p>
+  <p><b>理論對應</b>：哈佛談判學派的BATNA，對應賽局模型中的保留效用（Outside Option）與議價理論的威脅點。</p>
+  <p><b>Nash議價解（Nash, 1950）</b>：雙方效用u<sub>1</sub>、u<sub>2</sub>，談判破裂點（BATNA）d<sub>1</sub>、d<sub>2</sub>，解為最大化剩餘乘積：</p>
+  <div class="eq">$$\max_{u_1,u_2}(u_1-d_1)(u_2-d_2)$$</div>
+  <p>你的破裂點越高，分到的越多，這給「BATNA就是籌碼」一個嚴格證明。<b>Rubinstein（1982）輪流出價模型</b>則顯示議價力來自<b>耐心</b>：越急需現金的一方分得越少，與A、B兩人的案例完全吻合。</p>
+  <p><b>論文切入點</b>：併購溢價、銀行與大客戶利率議價、平台抽成談判，可用外部選項代理變數（替代供應商數、現金水位）檢驗。</p>
+ </article>
+
+ <article class="rule"><h3>11 選擇遊戲：不是每一場競爭都值得參與</h3>
+  <p class="case">情緒脆弱、波動大且自己沒把握的行情中，不一定要強行參與，耐心等待更好的時機反而期望值更高。</p>
+  <p><b>理論對應</b>：參與約束與外部選項。把「不參與」放進策略集，報酬為保留效用ū，只有期望效用 ≥ ū時才進場。</p>
+  <p><b>延伸</b>：實質選擇權理論（Dixit &amp; Pindyck, 1994）指出，不確定性高、投資不可逆時，「等待」本身有選擇權價值，最佳進場門檻高於淨現值為零的點（見第6部分#7最佳停止）。</p>
+  <div class="note"><b>適用範圍</b>個人投資者對市場價格沒有策略影響力，股市例子嚴格說是單人決策問題，屬決策理論與實質選擇權，而非賽局理論。</div>
+ </article>
+
+ <article class="rule"><h3>12 改變遊戲規則：與其贏得遊戲，不如重新設計遊戲</h3>
+  <p class="case">同居情侶都不喜歡做家事，每天為誰付出多而吵架。與其爭論誰懶，不如重新分配家事，甚至買洗碗機或掃地機器人，從根本減少衝突。</p>
+  <p><b>理論對應</b>：Brandenburger &amp; Nalebuff《Co-opetition》（1996）的PARTS框架：Players（參與者）、Added values（附加價值）、Rules（規則）、Tactics（戰術，即改變他人認知）、Scope（範圍）。零和或負和賽局在原規則下怎麼算計都兩敗俱傷，重塑結構才能轉為雙贏。</p>
+  <p><b>附加價值</b>的嚴格定義來自合作賽局：一方的附加價值 = 有他時的總餅 − 沒有他時的總餅。你在議價中最多只能拿到自己的附加價值，這與夏普利值、核心的概念相通。</p>
+  <p><b>論文切入點</b>：開放銀行引入第三方業者（改Players）、監理沙盒（改Rules），可用政策前後的DID評估。</p>
+ </article>
+</div></section>
+
+<section class="part" id="branches"><div class="wrap">
+ <div class="head"><div><div class="no">第4部分</div><h2>四大進階分支：每個分支放寬了一條假設</h2></div><button class="rd" data-s="branches" aria-pressed="false">標記已讀</button></div>
+ <p class="intro">傳統賽局假設完全理性、完全資訊、禁止結盟。寫論文時先講清楚「我放寬了哪一條、為什麼現實中這條不成立」，就是最好的研究動機段落。</p>
+ <div class="scroll"><table><thead><tr><th>分支</th><th>代表模型</th><th>放寬的假設</th><th>核心問題</th></tr></thead><tbody>
+  <tr><td><b>經典非合作賽局</b></td><td>囚徒困境、獵鹿賽局</td><td>（基準）完全理性、完全資訊、獨立行動</td><td>規則固定且各自為政時，穩定的均衡在哪？</td></tr>
+  <tr><td><b>不完全資訊賽局</b></td><td>資訊甄別、啤酒與鹹派</td><td>資訊對稱</td><td>如何透過成本訊號或合約設計識別對手？</td></tr>
+  <tr><td><b>合作賽局</b></td><td>夏普利值、穩定配對</td><td>禁止結盟與具約束力契約</td><td>把餅做大後，如何分配才能防止拆夥？</td></tr>
+  <tr><td><b>演化賽局</b></td><td>鷹鴿賽局、少數者賽局</td><td>無限計算能力與事前精算</td><td>缺乏全局視野的群體長期試錯後收斂到什麼比例？</td></tr>
+  <tr><td><b>行為賽局</b></td><td>k層次思考、蜈蚣賽局</td><td>完全自利與無限層共同知識</td><td>對手有情緒、公平感或推理深度有限時如何布局？</td></tr>
+ </tbody></table></div>
+
+ <h3>4.1 不完全資訊賽局</h3>
+ <h4>資訊甄別（Screening）</h4>
+ <p>情境：保險公司設計不同自負額保單、航空公司區分商務艙與經濟艙。不知情的一方<b>先行動</b>，設計合約菜單讓對方自我選擇。經典模型是Rothschild &amp; Stiglitz（1976）：高、低風險者對自負額的厭惡程度不同（單交叉性質），保險公司提供「高保費低自負額」與「低保費高自負額」兩方案，兩類人各選自己的。低風險者被迫接受次佳的高自負額，這是防止高風險者假冒的代價；該文的著名結果是均衡可能根本不存在。</p>
+ <p><b>與訊號的區別</b>：訊號是<b>知情方先動</b>（Spence），甄別是<b>不知情方先動</b>（Rothschild-Stiglitz），這決定了模型時序。</p>
+ <h4>啤酒與鹹派賽局（Beer-Quiche）</h4>
+ <p>Cho &amp; Kreps（1987）說明直覺標準的教學例子。發訊者有強、弱兩類型，強者偏好啤酒、弱者偏好鹹派；接收者想挑戰弱者、避開強者。存在「都喝啤酒」與「都吃鹹派」兩個混同均衡。後者需要接收者相信「喝啤酒的一定是弱者」，但弱者喝啤酒既不合偏好也得不到更好待遇，這個信念不合理。<b>直覺標準</b>就是：若某類型偏離到某訊號後無論如何都不會更好，接收者不該把該訊號歸給那個類型。均衡概念基於完美貝氏均衡與貝氏更新。</p>
+ <div class="note"><b>商業對應</b>「財務虛弱的壟斷者打虧本價格戰嚇阻新進者」對應的是Milgrom &amp; Roberts（1982）掠奪性定價與限價模型，以及Kreps &amp; Wilson（1982）聲譽模型，論文中建議引用這兩篇。</div>
+
+ <h3>4.2 合作賽局</h3>
+ <h4>夏普利值（Shapley, 1953）</h4>
+ <p>情境：跨部門合作的獎金分配、機器學習特徵貢獻度（SHAP）。N為參與者集合，v(S)為聯盟S能創造的價值（可轉移效用），第i人的分配為：</p>
+ <div class="eq">$$\phi_i(v)=\sum_{S\subseteq N\setminus\{i\}}\frac{|S|!\,(n-|S|-1)!}{n!}\big[v(S\cup\{i\})-v(S)\big]$$</div>
+ <p>等價於把所有n!種加入順序平均，計算i的邊際貢獻。四大公理：效率性、對稱性、虛擬參與者、可加性；Shapley證明滿足這四條的規則<b>唯一</b>，這是它在XAI中被選用的理論依據。</p>
+ <p><b>SHAP注意事項</b>：「移除特徵」用邊際分布還是條件分布填補會改變結果；特徵高度相關時解釋可能誤導。這是金融XAI論文常被追問之處，可引用Kumar et al.（2020）。</p>
+ <h4>核心與穩定配對</h4>
+ <p><b>核心</b>：沒有任何聯盟能靠自己創造比分到的更多。核心可能是空集合；夏普利值不一定在核心內。</p>
+ <p><b>穩定配對</b>（Gale &amp; Shapley, 1962）：延遲接受演算法保證存在穩定配對，即市場上不存在「彼此都覺得對方比現任更好」而私下跳槽的組合，且提出方得到所有穩定配對中對自己最好的結果。對提出方是<b>策略防禦</b>的（說真話是優勢策略，Dubins &amp; Freedman, 1981；Roth, 1982），對接受方則不是。應用於美國住院醫師配對（NRMP）、學校選校。Roth與Shapley因此獲2012年諾貝爾經濟學獎。</p>
+ <div class="note"><b>補充</b>器官（腎臟）交換的主力演算法是Top Trading Cycles與Roth、Sönmez、Ünver（2004）的設計；Gale-Shapley用於雙邊配對。</div>
+
+ <h3>4.3 演化賽局</h3>
+ <h4>鷹鴿賽局（Maynard Smith &amp; Price, 1973）</h4>
+ <p>情境：多空博弈、專利訴訟戰、主管爭奪專案主導權。參與者有限理性，透過試錯與淘汰調整策略。資源價值V、打鬥成本C：</p>
+ <table class="mx"><thead><tr><th>我＼對方</th><th>鷹</th><th>鴿</th></tr></thead><tbody>
+  <tr><th>鷹</th><td>((V−C)/2,(V−C)/2)</td><td>(V,0)</td></tr>
+  <tr><th>鴿</th><td>(0,V)</td><td>(V/2,V/2)</td></tr>
+ </tbody></table>
+ <p>當C &gt; V，唯一的演化穩定策略（ESS）是族群中鷹的比例為<mark>V/C</mark>，例如V=2、C=10時鷹占20%。<b>ESS</b>：一小群突變者入侵時，原策略的平均報酬嚴格較高；每個ESS都是NE，反之不然。<b>複製者動態</b>（Taylor &amp; Jonker, 1978）描述策略比例以「報酬高於平均的程度」成長：</p>
+ <div class="eq">$$\dot x_i=x_i\,[f_i(x)-\bar f(x)]$$</div>
+ <p>它與強化學習、交易策略族群模擬直接對應，是演化賽局進入FinTech模擬的入口。</p>
+ <h4>少數者賽局（El Farol酒吧問題）</h4>
+ <p>情境：散戶同時追高熱門股導致暴跌、尖峰時段大家都改走同一條替代道路。源自Arthur（1994），Challet &amp; Zhang（1997）形式化：奇數N人各選A或B，人數較少的一方獲勝。核心洞見是<b>不存在所有人都能用的最佳預測模型</b>，一旦大家都用就會自我否定，參與者只能依賴經驗法則與歸納推理。研究重點是出席人數的波動如何隨代理人記憶長度與策略數變化，並呈現相變。</p>
+
+ <h3>4.4 行為賽局</h3>
+ <h4>凱因斯選美與k層次思考</h4>
+ <p>情境：投資人買股票不是因為內在價值，而是猜「大多數人會覺得大家都會買它」。Nagel（1995）猜數字實驗：每人猜0–100，最接近平均數2/3者獲勝。完全理性的唯一NE是0，但第一輪平均約30多，答案常集中在33（L1）與22（L2）。</p>
+ <ul>
+  <li><b>Level-k</b>（Stahl &amp; Wilson, 1995；Nagel, 1995）：L0隨機直覺，Lk只對L(k−1)最佳回應。</li>
+  <li><b>認知層次模型CH</b>（Camerer, Ho &amp; Chong, 2004）：Lk對「所有更低層次的混合」最佳回應，層次分布假設為Poisson(τ)，實驗估計τ約1.5。</li>
+  <li>「剛好比市場多想一步（L<sub>k+1</sub>）」這個結論直接來自模型：最佳回應取決於你對他人層次分布的信念，而非無限推理。</li>
+ </ul>
+ <div class="note"><b>區分</b>CH與Level-k假設不同，論文中應擇一並說明。</div>
+ <h4>蜈蚣賽局（Rosenthal, 1981）</h4>
+ <p>情境：合資研發每階段可繼續投入或抽腿獨吞、牛市末期泡沫吹大。兩人輪流選「拿走」或「傳遞」，每傳一次獎池變大。逆向歸納的SPNE是第一步就拿走，但McKelvey &amp; Palfrey（1992）實驗中，多數人會傳遞幾輪。</p>
+ <div class="note"><b>其他解釋</b>這不一定需要放棄自利：只要存在少數「利他型」玩家的可能，自利玩家也會模仿合作一段時間（不完全資訊加聲譽）。McKelvey &amp; Palfrey（1995）的<b>量子回應均衡（QRE）</b>允許玩家以機率犯錯，也能解釋，且是實證賽局最常用的計量模型之一。社會偏好只是其中一種解釋。</div>
+ <h4>社會偏好</h4>
+ <p>最後通牒賽局（Güth et al., 1982）中，回應者常拒絕低於約20–30%的出價。Fehr &amp; Schmidt（1999）的不公平趨避效用是標準寫法：</p>
+ <div class="eq">$$U_i=x_i-\alpha_i\max(x_j-x_i,0)-\beta_i\max(x_i-x_j,0)$$</div>
+ <p>α代表「嫉妒」（別人比我多），β代表「愧疚」（我比別人多），通常α ≥ β。</p>
+</div></section>
+
+<section class="part" id="discipline"><div class="wrap">
+ <div class="head"><div><div class="no">第5部分</div><h2>學科定位與經濟學×心理學的跨界版圖</h2></div><button class="rd" data-s="discipline" aria-pressed="false">標記已讀</button></div>
+ <p class="intro">賽局理論的骨架與方法屬於<b>應用數學與經濟學</b>，血肉與現實預測力高度依賴<b>心理學</b>。它和機率論、資訊理論一樣是「理論」而非「某某經濟學」，因為它是一把跨足演化生物學、AI（如GAN）、政治學與國際關係的通用工具；行為經濟學、神經經濟學則是經濟學內部的研究領域，所以加上Economics後綴。在經濟系所內，賽局通常歸入個體經濟理論、資訊經濟學或機制設計。</p>
+
+ <div class="cols">
+ <div>
+ <h3>為什麼歸於經濟學（骨幹與工具）</h3>
+ <p>經濟學研究稀缺資源配置與利益最大化，賽局用矩陣與機率論計算期望效用與均衡，補齊了供需模型無法解釋的寡占定價、拍賣設計與資訊不對稱問題。</p>
+ <h3>為什麼離不開心理學（靈魂與修正）</h3>
+ <p><b>心智理論</b>：判斷對手會不會虛張聲勢或遵守承諾，本質上是揣摩其認知深度與風險偏好。<b>社會偏好</b>：人會因不公平感寧願玉石俱焚，也會因信任與互惠在前期合作，催生了行為賽局理論。</p>
+ </div>
+ <div>
+ <h3>規範性 vs. 描述性</h3>
+ <table class="stack"><thead><tr><th>維度</th><th>經濟學視角</th><th>心理學視角</th></tr></thead><tbody>
+  <tr><td>核心問題</td><td>給定規則與誘因，理性最佳解是什麼？</td><td>在情緒、認知局限與信任影響下，真實的人會怎麼選？</td></tr>
+  <tr><td>主要貢獻</td><td>建數學模型、設計拍賣與薪酬制度、推演市場均衡</td><td>修正完全理性假設，解釋泡沫、恐慌與談判心理</td></tr>
+ </tbody></table>
+ <p class="ref">補充：經濟學的賽局模型同樣大量用於<b>實證預測</b>（如寡占定價、拍賣出價的結構估計），不只告訴人「應該怎麼做」。</p>
+ </div>
+ </div>
+
+ <h3>歷史節點</h3>
+ <div class="scroll"><table><thead><tr><th>年份</th><th>事件</th></tr></thead><tbody>
+  <tr><td>1928</td><td>von Neumann證明二人零和賽局的極小化極大定理</td></tr>
+  <tr><td>1944</td><td>von Neumann &amp; Morgenstern《Theory of Games and Economic Behavior》</td></tr>
+  <tr><td>1950–51</td><td>Nash提出均衡與存在性證明、議價解</td></tr>
+  <tr><td>1965–75</td><td>Selten提出子賽局完美與顫抖手完美</td></tr>
+  <tr><td>1967–68</td><td>Harsanyi建立不完全資訊賽局</td></tr>
+  <tr><td>1994</td><td>Nash、Harsanyi、Selten共獲諾貝爾經濟學獎</td></tr>
+  <tr><td>2005</td><td>Aumann、Schelling因衝突與合作分析獲獎</td></tr>
+  <tr><td>2007</td><td>Hurwicz、Maskin、Myerson因機制設計獲獎</td></tr>
+  <tr><td>2012</td><td>Roth、Shapley因穩定配對與市場設計獲獎</td></tr>
+  <tr><td>2020</td><td>Milgrom、Wilson因拍賣理論與新拍賣格式獲獎</td></tr>
+ </tbody></table></div>
+
+ <h3>結合心理學的七大行為經濟學理論</h3>
+ <h4>1. 前景理論（Kahneman &amp; Tversky, 1979；Tversky &amp; Kahneman, 1992）</h4>
+ <p>人以參考點評估得失，對獲利凹、對損失凸，損失趨避使虧損的痛苦大於同額獲利的快樂：</p>
+ <div class="eq">$$v(x)=\begin{cases}x^{\alpha}&amp;x\ge0\\-\lambda(-x)^{\beta}&amp;x&lt;0\end{cases}$$</div>
+ <p>1992年估計α = β = 0.88、λ = 2.25，即常說的「虧損痛苦約為獲利快樂的2至2.5倍」。Brown、Imai、Vieider與Camerer（2024, JEL）的統合分析平均約1.96、中位數約1.7，論文引用應註明來源。另一常被忽略的成分是<b>機率加權</b>：高估小機率、低估大機率，可解釋同時買樂透與買保險。處分效應（賺錢就跑、賠錢死抱；Shefrin &amp; Statman, 1985）常用前景理論解釋，但Barberis &amp; Xiong（2009）指出年化的前景理論模型不一定能推出處分效應，引用需謹慎。</p>
+ <h4>2. 心理帳戶（Thaler, 1985, 1999）</h4>
+ <p>打破貨幣可替代性：大腦把錢貼上薪水、意外之財等標籤，對不同來源的錢採取不同的消費與風險態度。可用「獲得效用＋交易效用」形式化。</p>
+ <h4>3. 有限理性與滿意決策（Simon, 1955）</h4>
+ <p>受限於認知頻寬與時間，人不會算到全局最佳，而是設定門檻，找到第一個「夠好」的選項就停，或依賴捷思。現代形式化版本見第6部分#8理性忽略。</p>
+ <h4>4. 雙曲貼現與現在偏誤（Laibson, 1997；O'Donoghue &amp; Rabin, 1999）</h4>
+ <div class="eq">$$U_t=u_t+\beta\sum_{k=1}^{\infty}\delta^k u_{t+k},\quad 0&lt;\beta&lt;1$$</div>
+ <p>β &lt; 1使「今天vs.明天」的折扣大於「明年vs.明年多一天」，造成跨期不一致，解釋拖延、月光族與先買後付模式。能否意識到自己的β（天真型vs.老練型）決定承諾工具是否有用。</p>
+ <h4>5. 公平偏好與禮物交換（Akerlof, 1982；Akerlof &amp; Yellen, 1990）</h4>
+ <p>高於行情的效率工資被員工視為禮物，回報更高努力；直接降薪引發憤怒與怠工，解釋薪資僵固性。Fehr、Kirchsteiger與Riedl（1993）實驗證實。</p>
+ <h4>6. 內在動機排擠（Deci, 1971；Frey &amp; Oberholzer-Gee, 1997）</h4>
+ <p>原本出於榮譽或道德的事，引入金錢獎懲反而摧毀內在動機。托兒所案例出自Gneezy &amp; Rustichini（2000）〈A Fine is a Price〉：罰款把道德義務變成可購買的服務，遲到反而增加，取消罰款後也沒回到原水準。</p>
+ <h4>7. 動物精神、敘事經濟學與助推</h4>
+ <p>Keynes（1936）以樂觀與恐慌的「動物精神」解釋波動；Akerlof &amp; Shiller（2009）、Shiller（2019）研究有感染力的故事如何像病毒般引發經濟波動；Thaler &amp; Sunstein（2008）的助推理論利用預設選項與框架效應，在不限制自由下引導更佳決策，經典實證是Madrian &amp; Shea（2001）的退休金自動加入。</p>
+
+ <h3>跨足心理學的六大經濟學派</h3>
+ <table class="stack"><thead><tr><th>學派</th><th>主導者</th><th>心理學連結</th><th>代表成果與必引文獻</th></tr></thead><tbody>
+  <tr><td><b>實驗經濟學</b></td><td>Vernon Smith</td><td>把受控實驗室搬進經濟學，用真實金錢測試市場</td><td>雙向拍賣讓非理性個體收斂到均衡價格（Smith, 1962）；重現資產泡沫（Smith, Suchanek &amp; Williams, 1988）。2002年與Kahneman共獲諾貝爾獎</td></tr>
+  <tr><td><b>神經經濟學</b></td><td>Paul Glimcher等</td><td>用fMRI觀察衝動與理智的拉鋸</td><td>高價時腦島活化（Knutson et al., 2007），為損失趨避提供生理<b>相關</b>證據，不宜寫成「證實」</td></tr>
+  <tr><td><b>身分經濟學</b></td><td>George Akerlof</td><td>把自我認同與群體規範寫入效用函數</td><td>Akerlof &amp; Kranton（2000）；解釋企業文化、軍隊榮譽感、職業性別刻板印象</td></tr>
+  <tr><td><b>奧地利學派</b></td><td>Mises、Hayek</td><td>經濟學是人類行動學，價值取決於主觀需求，反對過度數學化</td><td>Hayek（1945）〈The Use of Knowledge in Society〉、《感覺的秩序》。與主流行為經濟學是不同路線</td></tr>
+  <tr><td><b>經濟心理學</b></td><td>George Katona</td><td>由心理學家研究經濟態度、稅務道德、消費預期</td><td>創立密西根大學消費者信心指數（Katona, 1951, 1975）</td></tr>
+  <tr><td><b>演化經濟學</b></td><td>經濟學＋演化心理學</td><td>遠古演化本能（短視、FOMO、從眾）在現代金融中的偏差</td><td>解釋非理性繁榮與擠兌。注意：Nelson &amp; Winter（1982）的演化經濟學主要研究企業慣例與技術變遷，與此不同，應區分</td></tr>
+ </tbody></table>
+</div></section>
+
+<section class="part" id="methods"><div class="wrap">
+ <div class="head"><div><div class="no">第6部分</div><h2>與賽局同等級的19大底層方法論</h2></div><button class="rd" data-s="methods" aria-pressed="false">標記已讀</button></div>
+ <p class="intro">這些是不以單一社會科學命名、同時具備心理機制與經濟應用的通用方法。它們並非互不重疊：拍賣、契約、市場設計是賽局與機制設計的子領域；決策理論是單人賽局；最佳停止是動態規劃的特例。把它們當<mark>工具箱</mark>而非並列學派，論文的理論定位會更準確。</p>
+ <div class="scroll"><table><thead><tr><th>#</th><th>理論</th><th>一句話定位</th><th>核心概念或公式</th><th>心理學與經濟學接點</th><th>必引文獻</th></tr></thead><tbody id="mbody">
+  <tr><td colspan="6" style="font-weight:700;background:var(--plane)">模組一：策略互動與規則工程</td></tr>
+  <tr><td>1</td><td><b>賽局理論</b></td><td>多人策略對決的均衡推演</td><td>NE、SPNE、BNE（第2部分）</td><td>猜心深度、信任；寡占競爭、拍賣與談判</td><td>Nash（1950）；Fudenberg &amp; Tirole（1991）</td></tr>
+  <tr><td>2</td><td><b>拍賣與市場設計</b></td><td>設計真實交易規則與定價機制</td><td>收入等價定理：風險中立、獨立私有價值下，標準拍賣期望收入相同；VCG使說真話為優勢策略</td><td>競標狂熱、稟賦效應、後悔規避；廣告競價、5G頻譜、腎臟交換、選校配對</td><td>Vickrey（1961）；Myerson（1981）；Milgrom &amp; Weber（1982）；Roth（2002）</td></tr>
+  <tr><td>3</td><td><b>契約理論</b></td><td>用誘因與權力條款約束利益衝突</td><td>委託代理：max E[產出−薪酬] s.t. IC、IR；風險分攤與誘因取捨</td><td>自我控制與承諾機制；公司治理、高管薪酬、保險條款、對賭協議</td><td>Holmström（1979）；Grossman &amp; Hart（1986）</td></tr>
+  <tr><td>4</td><td><b>社會選擇理論</b></td><td>將個體偏好加總為集體決策</td><td>阿羅不可能定理：三個以上選項時，無法同時滿足無限制定義域、帕雷托、IIA且非獨裁；Gibbard–Satterthwaite定理</td><td>偏好一致性、棄保心理；投票制度、福利經濟學</td><td>Arrow（1951）；Sen（1970）；Gibbard（1973）；Satterthwaite（1975）</td></tr>
+  <tr><td colspan="6" style="font-weight:700;background:var(--plane)">模組二：個人決策與不確定性</td></tr>
+  <tr><td>5</td><td><b>決策理論</b></td><td>單人在風險下的選擇與偏誤</td><td>主觀期望效用；Ellsberg悖論揭示模糊趨避</td><td>風險認知扭曲與捷思（催生前景理論）；投資組合、保險精算</td><td>Savage（1954）；Ellsberg（1961）；Gilboa &amp; Schmeidler（1989）</td></tr>
+  <tr><td>6</td><td><b>最佳控制與動態規劃</b></td><td>跨時間的連續路徑最佳化</td><td>貝爾曼方程V(s) = max<sub>a</sub>{r(s,a) + γE[V(s′)]}</td><td>時間一致性、意志力；DSGE、跨期消費、強化學習</td><td>Bellman（1957）；Merton（1969）；Sutton &amp; Barto（2018）</td></tr>
+  <tr><td>7</td><td><b>最佳停止理論</b></td><td>隨機波動下何時出手或停損</td><td>每期比較停止報酬與繼續的期望值；秘書問題的1/e法則</td><td>猶豫拖延、後悔厭惡；美式選擇權、實質選擇權、量化停損</td><td>Chow, Robbins &amp; Siegmund（1971）；Ferguson（1989）</td></tr>
+  <tr><td colspan="6" style="font-weight:700;background:var(--plane)">模組三：資訊處理與認知極限</td></tr>
+  <tr><td>8</td><td><b>資訊理論與理性忽略</b></td><td>有限注意力下的訊號過濾</td><td>熵H(X) = −Σp log p；注意力成本與互資訊成比例</td><td>注意力頻寬有限；價格黏性、資訊反映速度</td><td>Shannon（1948）；Sims（2003）；Maćkowiak, Matějka &amp; Wiederholt（2023）</td></tr>
+  <tr><td>9</td><td><b>貝氏說服</b></td><td>設計資訊揭露結構以引導他人信念</td><td>發訊者事前承諾資訊結構，最佳化等於對事後信念價值函數取凹包絡</td><td>框架效應；信評門檻、臨床試驗揭露、演算法推薦</td><td>Kamenica &amp; Gentzkow（2011）</td></tr>
+  <tr><td>10</td><td><b>訊號偵測理論</b></td><td>在雜訊中權衡誤報與漏報</td><td>辨識力d′ = z(命中率) − z(誤報率)；最佳門檻由先驗比與錯判成本比決定</td><td>區分真實辨識力d′與傾向β；風控核貸、反洗錢</td><td>Green &amp; Swets（1966）</td></tr>
+  <tr><td>11</td><td><b>因果推論</b></td><td>區分真實因果與反事實</td><td>潛在結果Y(1)、Y(0)；DAG與do運算子</td><td>What-if與後悔、迷信偏誤；IV、DID、可信度革命</td><td>Rubin（1974）；Pearl（2009）；Angrist &amp; Pischke（2009）；Chernozhukov et al.（2018）DML</td></tr>
+  <tr><td colspan="6" style="font-weight:700;background:var(--plane)">模組四：群體傳染與系統演化</td></tr>
+  <tr><td>12</td><td><b>控制論與複雜適應系統</b></td><td>回饋迴路與預期自我實現</td><td>正負回饋；反身性</td><td>偏見改變行動再強化偏見；景氣循環、泡沫、央行調控</td><td>Wiener（1948）；Arthur et al.（1997）聖塔菲人工股市；Soros（1987）</td></tr>
+  <tr><td>13</td><td><b>網路理論與圖論</b></td><td>節點連線結構與傳染路徑</td><td>中心性、度分配；網路結構對系統風險的非單調影響</td><td>同儕效應、回音室；銀行間骨牌、平台外部性、供應鏈斷鏈</td><td>Jackson（2008）；Elliott, Golub &amp; Jackson（2014）；Acemoglu, Ozdaglar &amp; Tahbaz-Salehi（2015）</td></tr>
+  <tr><td>14</td><td><b>滲流與臨界點模型</b></td><td>異質門檻引發的雪崩式相變</td><td>個體門檻分配決定是否連鎖；臨界機率以上出現巨型連通元件</td><td>從眾門檻；流動性枯竭、跨越鴻溝、謝林隔離</td><td>Schelling（1971）；Granovetter（1978）；Watts（2002）</td></tr>
+  <tr><td>15</td><td><b>慣例與協調理論</b></td><td>無溝通下的聚點默契與路徑依賴</td><td>聚點、報酬遞增、路徑依賴</td><td>Schelling Point；貨幣信用共識、技術標準</td><td>Schelling（1960）；Lewis（1969）；David（1985）；Arthur（1989）</td></tr>
+  <tr><td colspan="6" style="font-weight:700;background:var(--plane)">模組五：動態學習與市場摩擦</td></tr>
+  <tr><td>16</td><td><b>適應性學習</b></td><td>從新數據動態修正預期</td><td>最小平方學習：預期以新誤差的一定比例修正；E-穩定性</td><td>近因偏誤、創傷記憶；通膨預期黏性、動能效應</td><td>Evans &amp; Honkapohja（2001）；Malmendier &amp; Nagel（2011）</td></tr>
+  <tr><td>17</td><td><b>搜尋與配對</b></td><td>有摩擦市場中的尋找成本與保留門檻</td><td>配對函數m(u,v)；Beveridge曲線；保留工資</td><td>保留水準隨挫折下調；失業與職缺並存、房市與交友媒合</td><td>McCall（1970）；Diamond（1982）；Mortensen &amp; Pissarides（1994）</td></tr>
+  <tr><td>18</td><td><b>集體行動</b></td><td>大團體搭便車與組織動員</td><td>團體越大，個人貢獻的邊際影響越小，搭便車越嚴重</td><td>責任分散；工會動員、利益集團遊說</td><td>Olson（1965）；Ostrom（1990）</td></tr>
+  <tr><td>19</td><td><b>排隊理論</b></td><td>等待的心理體感與產能配置</td><td>Little定律L = λW；M/M/1等待時間</td><td>未知等待比已知更痛苦、不公平感；服務產能、優先通關定價</td><td>Erlang（1909）；Little（1961）；Maister（1985）</td></tr>
+ </tbody></table></div>
+ <div class="cols">
+  <div class="note"><b>混淆一</b>理性忽略≠有限理性。理性忽略是「完全理性的人在注意力有成本下最佳地選擇不看」，仍是最佳化模型，能推出精確預測；有限理性是「計算能力本身有限」。</div>
+  <div class="note"><b>混淆二</b>網路理論≠滲流理論。網路理論描述結構；滲流描述「在這個結構上，傳染何時擴散到全系統」的相變。論文中要分清哪個是結構假設、哪個是動態機制。</div>
+ </div>
+</div></section>
+
+<section class="part" id="papers"><div class="wrap">
+ <div class="head"><div><div class="no">第7部分</div><h2>FinTech與AI論文：應用賽道與研究設計</h2></div><button class="rd" data-s="papers" aria-pressed="false">標記已讀</button></div>
+ <p class="intro">在NeurIPS、ICML、AAAI、ICAIF、Journal of Finance、Management Science等期刊，純比模型準確率的論文越來越難發表；審稿人更看重演算法背後的經濟直覺、代理人互動機制，以及人機互動中的行為偏差。理論變成貢獻的關鍵一步是<mark>比較靜態</mark>：從均衡推出「參數X上升時，可觀察結果Y上升或下降」。「用賽局理論解釋某現象」本身不是貢獻。</p>
+
+ <h3>四大熱門應用賽道</h3>
+ <div class="cols">
+  <div><h4>1. 演算法交易、造市與DeFi機制設計</h4><ul>
+   <li><b>賽局＋市場設計</b>：AMM（如Uniswap）流動性提供者與套利者博弈；針對MEV搶跑設計抗搶跑的交易排序拍賣。</li>
+   <li><b>資訊理論＋SDT</b>：用資訊熵衡量市場雜訊；在異常交易、AML與盜刷模型中，用SDT推導非對稱損失下的最佳門檻，處理類別不平衡。</li>
+   <li><b>最佳停止＋動態規劃</b>：DRL投資組合、最適拆單、美式選擇權定價的數學基礎（貝爾曼方程即DRL核心）。</li></ul></div>
+  <div><h4>2. 可解釋AI與貢獻度歸因</h4><ul>
+   <li><b>夏普利值</b>：SHAP的理論源頭，向監理機構解釋信用評分特徵貢獻；計算聯邦學習中各銀行的公平分潤。</li>
+   <li><b>因果推論</b>：從相關預測走向Causal ML（如Double ML），評估數位金融補貼或新聞情緒對股價的因果衝擊。</li></ul></div>
+  <div><h4>3. 多代理人系統與LLM金融模擬</h4><ul>
+   <li><b>適應性學習＋k層次思考</b>：在MARL或LLM市場模擬器中賦予代理人異質推理深度（L0、L1、L2）與記憶衰減，測試閃崩或泡沫的臨界條件。</li>
+   <li><b>網路＋滲流</b>：結合GNN分析供應鏈金融、銀行間拆借或錢包拓撲，模擬單一違約跨越臨界點引發系統性傳染。</li></ul></div>
+  <div><h4>4. 人機協作、智能投顧與監理科技</h4><ul>
+   <li><b>契約理論</b>：智能投顧與投資人的利益衝突，設計演算法合約確保對齊。</li>
+   <li><b>貝氏說服</b>：P2P或群募平台如何設計揭露顆粒度（信用區間 vs. 原始分數）以最大化媒合。</li>
+   <li><b>前景理論、現在偏誤＋助推</b>：驗證演算法助推（調整損益參考點、冷靜期提示）降低處分效應與衝動借貸。</li></ul></div>
+ </div>
+
+ <h3>從模型到假設的四步</h3>
+ <ol>
+  <li><b>建模</b>：寫出參與者、行動、時序、資訊與報酬，說明選用哪種解概念。</li>
+  <li><b>求解與比較靜態</b>：例如合作門檻δ* = (T−R)/(T−P)，得到「單次欺騙利得T越大，合作越難」。</li>
+  <li><b>操作化</b>：為每個參數找代理變數，如δ對應客戶回購率、T對應單次交易金額；把「投資人注意力」量化為Google搜尋量或資訊熵，把「損失趨避」量化為停損與停利的持有時間比。</li>
+  <li><b>識別與驗證</b>：說明為什麼觀察到的關係是因果而非篩選偏誤，並給出p值、夏普比率或AUC提升幅度。</li>
+ </ol>
+
+ <h3>四種量化驗證路徑</h3>
+ <table class="stack"><thead><tr><th>路徑</th><th>做法</th><th>範例</th><th>審稿人最常問</th></tr></thead><tbody>
+  <tr><td><b>計量與自然實驗</b></td><td>把抽象概念轉成代理變數，用真實市場數據檢定；或做結構式估計直接估模型參數</td><td>用Shannon熵量化財報複雜度、PEAD天數代表價格反應延遲，以面板迴歸檢定注意力低落時複雜文本是否延遲定價（Bernard &amp; Thomas, 1989；Hirshleifer, Lim &amp; Teoh, 2009）。用RDD或DID比較導入AI信用評分前後，分數門檻附近的違約率與核貸率</td><td>平行趨勢是否成立？代理變數是否真對應模型參數？</td></tr>
+  <tr><td><b>多代理人模擬（ABM、MARL、LLM代理人）</b></td><td>極端事件樣本稀少時，建虛擬市場讓代理人互動產生數據</td><td>設L0（基本面）、L1（追漲殺跌）、L2（狙擊L1停損點）三類代理人，調資金比例跑10,000次蒙地卡羅，檢定波動聚集、VaR/CVaR與夏普比率。建銀行間網路模擬高中心性節點違約，測算滲流臨界閾值並比較AUC-ROC</td><td>參數如何校準？是否重現厚尾、波動聚集等典型事實？</td></tr>
+  <tr><td><b>寫進演算法目標函數</b></td><td>把理論放進損失函數或決策規則，用回測與基準模型比較</td><td>依呆帳金額與客戶終身價值推導非對稱代價，比較預設門檻0.5與SDT最佳門檻的總期望利潤與PR-AUC。計算每家銀行加入前後全局AUC的邊際貢獻（近似Shapley），驗證分潤是否誘因相容</td><td>改善是否只來自調參？基準模型是否公平？</td></tr>
+  <tr><td><b>隨機對照實驗（A/B測試、實驗室）</b></td><td>在介面中隨機分組，直接量測行為改變</td><td>對照組顯示紅綠即時損益，實驗組顯示長期配置達成率並在賣出虧損標的時提醒處分效應，追蹤6個月周轉率、處分效應係數PGR−PLR（Odean, 1998）與風險調整後報酬</td><td>外部效度？樣本數與檢定力是否事前計算？</td></tr>
+ </tbody></table>
+
+ <h3>三個可以直接寫進演算法的公式</h3>
+ <p><b>成本敏感分類門檻（訊號偵測理論）</b>：模型輸出已校準的詐欺機率p，漏報成本C<sub>FN</sub>、誤報成本C<sub>FP</sub>，最佳決策為：</p>
+ <div class="eq">$$\text{判為詐欺}\iff p&gt;\frac{C_{FP}}{C_{FP}+C_{FN}}$$</div>
+ <p>若一筆詐欺損失5萬元、一次誤報處理成本500元，門檻約0.0099，遠低於預設0.5。前提是機率已校準，類別不平衡時要先做校準。</p>
+ <p><b>貝爾曼方程（最佳控制→強化學習）</b>：</p>
+ <div class="eq">$$Q^*(s,a)=r(s,a)+\gamma\,\mathbb{E}_{s'}\big[\max_{a'}Q^*(s',a')\big]$$</div>
+ <p>當其他交易者也在學習，環境就不再是靜態MDP，而是隨機賽局（Shapley, 1953）。這是「單代理人RL回測過度樂觀」的理論理由，也是在DRL論文中加入賽局結構的切入點。</p>
+ <p><b>Shapley值近似</b>：精確計算需遍歷2<sup>n</sup>個聯盟，實務上用蒙地卡羅抽樣加入順序（Castro et al., 2009）或KernelSHAP；資料定價可引用Ghorbani &amp; Zou（2019）的Data Shapley。</p>
+
+ <h3>論文理論包裝與題目範例</h3>
+ <table class="stack"><thead><tr><th>技術主題或題目</th><th>引入的理論</th><th>可檢驗假設或學術價值</th><th>資料與方法</th></tr></thead><tbody>
+  <tr><td>金融文本探勘、情緒分析、異常偵測</td><td>理性忽略、SDT、因果推論</td><td>市場注意力低時，複雜財報的盈餘公告後漂移更大；為非對稱誤判成本提供門檻依據</td><td>財報文本、PEAD、注意力分散日</td></tr>
+  <tr><td>深度強化學習、量化交易、選擇權定價</td><td>最佳控制、最佳停止、賽局</td><td>把策略形式化為MDP或動態博弈，證明收斂性與理論邊界</td><td>回測、多代理人環境</td></tr>
+  <tr><td>聯邦學習、資料定價、可解釋性</td><td>夏普利值、契約理論</td><td>解決多機構共享數據的隱私補償與防搭便車</td><td>邊際AUC貢獻、IC檢驗</td></tr>
+  <tr><td>GNN、系統性風險、信用傳染</td><td>網路理論、滲流模型</td><td>從拓撲推導風險擴散的相變臨界值，超越黑盒預測</td><td>銀行間或供應鏈網路模擬</td></tr>
+  <tr><td>支付或券商優惠戰</td><td>重複囚徒困境</td><td>市場集中度越高（互動越頻繁），價格戰持續越短</td><td>產業面板、雙向固定效果</td></tr>
+  <tr><td>區塊鏈MEV搶跑</td><td>全付拍賣、優先權拍賣</td><td>交易排序規則改變後，搶跑利潤與滑價下降</td><td>鏈上資料、事件研究或DID</td></tr>
+  <tr><td>LLM代理人市場模擬</td><td>Level-k、少數者賽局</td><td>L2代理人比例超過門檻時，尾部風險上升</td><td>ABM、蒙地卡羅、VaR/CVaR</td></tr>
+  <tr><td>信貸平台資訊揭露</td><td>貝氏說服</td><td>信用區間揭露比原始分數提高媒合率</td><td>平台政策變化、RDD</td></tr>
+  <tr><td>智能投顧介面助推</td><td>前景理論、現在偏誤</td><td>改變參考點顯示後，處分效應下降</td><td>A/B測試、事前檢定力分析</td></tr>
+ </tbody></table>
+</div></section>
+
+<section class="part" id="cite"><div class="wrap">
+ <div class="head"><div><div class="no">第8部分</div><h2>引用理論的使用方法</h2></div><button class="rd" data-s="cite" aria-pressed="false">標記已讀</button></div>
+ <p class="intro">理論在論文中有四種角色，每種的寫法與引用深度不同。<mark>先決定理論在你論文裡扮演哪個角色</mark>，再決定引用哪篇、寫多深。</p>
+
+ <h3>理論在論文中的四種角色</h3>
+ <table class="stack"><thead><tr><th>角色</th><th>放在哪一節</th><th>寫到什麼程度</th><th>寫法示例</th></tr></thead><tbody>
+  <tr><td><b>研究動機</b></td><td>緒論</td><td>一兩句，點出既有研究忽略的機制</td><td>「既有研究多以預測準確度評估反詐欺模型，較少考慮誤報與漏報成本不對稱（Green &amp; Swets, 1966）。」</td></tr>
+  <tr><td><b>假說推導</b></td><td>文獻回顧與假說</td><td>寫出完整機制鏈：參數→行為→可觀察結果</td><td>「依重複賽局，貼現因子越高合作越易維持（Friedman, 1971），故預期回購率越高的商家違約越少（H1）。」</td></tr>
+  <tr><td><b>模型設定</b></td><td>模型章節</td><td>完整定義、假設、解概念與命題證明</td><td>寫出參與者、時序、資訊、報酬，並以命題陳述均衡性質</td></tr>
+  <tr><td><b>結果解釋</b></td><td>討論</td><td>說明結果為何與理論一致或相反，並排除競爭解釋</td><td>「此結果與贏家詛咒一致（Thaler, 1988），而非單純的過度自信。」</td></tr>
+ </tbody></table>
+
+ <div class="cols">
+ <div>
+ <h3>引用哪一篇：三層引用法</h3>
+ <ol>
+  <li><b>奠基文獻</b>：概念第一次被提出的論文，例如Nash（1950）、Spence（1973）、Kamenica &amp; Gentzkow（2011）。引用它證明你知道源頭，也是審稿人預期看到的。</li>
+  <li><b>標準教科書</b>：引用定理或標準結果（如納許均衡存在性、顯示原理）時，加註教科書與章節，例如Fudenberg &amp; Tirole（1991）或Mas-Colell, Whinston &amp; Green（1995），讓讀者容易核對。</li>
+  <li><b>近期應用</b>：同領域（財務、FinTech、AI）近五年用同一理論的論文，證明這個切入點被頂尖期刊接受，並用來說明你的差異與增量貢獻。</li>
+ </ol>
+ <p>通俗讀物（如《The Art of Strategy》）適合建立直覺，但不作為理論出處；概念一律回到原始論文。</p>
+ </div>
+ <div>
+ <h3>引用的深度階梯</h3>
+ <ol>
+  <li><b>類比</b>：「這個現象像囚徒困境。」只到這一層，審稿人一定會追問模型條件是否成立。</li>
+  <li><b>對應</b>：把現實元素一一對到模型要素，並論證關鍵條件成立，例如用產業資料說明報酬排序滿足T &gt; R &gt; P &gt; S。</li>
+  <li><b>推導</b>：從模型推出比較靜態，形成有方向的可檢驗假說。</li>
+  <li><b>檢驗</b>：用資料檢驗方向與大小，並排除能產生相同預測的競爭理論。</li>
+ </ol>
+ <p>實證論文至少要做到「推導」；理論論文則要在推導上給出正式命題與證明。</p>
+ </div>
+ </div>
+
+ <h3>中英文寫法範本</h3>
+ <table class="stack"><thead><tr><th>用途</th><th>中文</th><th>English</th></tr></thead><tbody>
+  <tr><td>以理論建立分析框架</td><td>本文借鑑Spence（1973）的訊號發射架構，將企業自願揭露ESG資訊視為一種有成本的訊號。</td><td><i>Building on the signaling framework of Spence (1973), we model voluntary ESG disclosure as a costly signal.</i></td></tr>
+  <tr><td>從理論推出假說</td><td>依無名氏定理（Fudenberg &amp; Maskin, 1986），當貼現因子δ ≥ (T−R)/(T−P)時合作可維持；據此提出H1。</td><td><i>Under the folk theorem (Fudenberg and Maskin, 1986), cooperation is sustainable when δ ≥ (T−R)/(T−P). We therefore hypothesize that…</i></td></tr>
+  <tr><td>說明放寬了哪條假設</td><td>有別於假設理性為共同知識的標準模型，本文採用認知層次模型（Camerer, Ho &amp; Chong, 2004），允許代理人推理深度有限。</td><td><i>Unlike standard models that assume common knowledge of rationality, we adopt the cognitive hierarchy approach (Camerer, Ho and Chong, 2004).</i></td></tr>
+  <tr><td>用理論解釋結果</td><td>競標者越多，得標者事後報酬越低，與贏家詛咒的預測一致（Thaler, 1988）。</td><td><i>Consistent with the winner's curse (Thaler, 1988), acquirers in more competitive auctions earn lower post-deal returns.</i></td></tr>
+ </tbody></table>
+
+ <h3>送審前檢查清單</h3>
+ <ul>
+  <li>每個理論都說明了它在本文中的角色：動機、假說、模型或解釋。</li>
+  <li>用到的解概念（NE、SPNE、BNE、PBE等）已明確命名。</li>
+  <li>模型的關鍵條件已用資料或制度論證成立。</li>
+  <li>每個假說都能追溯到一個比較靜態結果。</li>
+  <li>每個代理變數都說明了對應哪個模型參數。</li>
+  <li>至少討論一個能產生相同預測的競爭理論，並說明如何區分。</li>
+  <li>概念引原始論文、定理引教科書、切入點引近期應用。</li>
+ </ul>
+</div></section>
+
+<section class="part" id="books"><div class="wrap">
+ <div class="head"><div><div class="no">第9部分</div><h2>推薦閱讀路徑：直覺→教材→專題→應用</h2></div><button class="rd" data-s="books" aria-pressed="false">標記已讀</button></div>
+ <p class="intro">每層選一本讀完即可進入下一層。只能先讀一本就選Gibbons：它的章節結構正好對應第2部分的解概念階梯，讀完就能看懂大多數應用論文的模型章節。</p>
+ <table class="stack"><thead><tr><th>層次</th><th>書目</th><th>用途</th></tr></thead><tbody>
+  <tr><td>直覺</td><td>Dixit &amp; Nalebuff《The Art of Strategy》（2008）</td><td>案例導向，對應12法則</td></tr>
+  <tr><td>直覺</td><td>Schelling《The Strategy of Conflict》（1960）</td><td>承諾、威脅、聚點的原始想法</td></tr>
+  <tr><td>標準教材</td><td>Gibbons《A Primer in Game Theory》（1992）</td><td>最適合自學，四章對應四種賽局類型</td></tr>
+  <tr><td>標準教材</td><td>Osborne《An Introduction to Game Theory》（2004）</td><td>例題多、數學門檻低</td></tr>
+  <tr><td>標準教材</td><td>張維迎《博弈論與信息經濟學》</td><td>中文經典，含契約與資訊經濟學</td></tr>
+  <tr><td>研究所級</td><td>Fudenberg &amp; Tirole《Game Theory》（1991）；Mas-Colell, Whinston &amp; Green第7–9、13–14章</td><td>寫理論論文時的定義與證明依據</td></tr>
+  <tr><td>專題：行為</td><td>Camerer《Behavioral Game Theory》（2003）</td><td>Level-k、QRE、社會偏好實驗</td></tr>
+  <tr><td>專題：契約</td><td>Bolton &amp; Dewatripont《Contract Theory》（2005）；Laffont &amp; Martimort《The Theory of Incentives》（2002）</td><td>委託代理、篩選、機制設計</td></tr>
+  <tr><td>專題：拍賣與市場設計</td><td>Krishna《Auction Theory》（2010）；Roth《Who Gets What — and Why》（2015）</td><td>拍賣數學與配對市場實務</td></tr>
+  <tr><td>專題：演化</td><td>Weibull《Evolutionary Game Theory》（1995）</td><td>ESS與複製者動態</td></tr>
+  <tr><td>應用：AI</td><td>Shoham &amp; Leyton-Brown《Multiagent Systems》（2009）；Nisan et al.《Algorithmic Game Theory》（2007）</td><td>多代理人系統、均衡計算複雜度、演算法機制設計</td></tr>
+  <tr><td>應用：金融</td><td>Brunnermeier《Asset Pricing under Asymmetric Information》（2001）；O'Hara《Market Microstructure Theory》（1995）</td><td>資訊不對稱下的交易與市場微結構（Kyle, 1985；Glosten &amp; Milgrom, 1985）</td></tr>
+ </tbody></table>
+ <p class="ref">內容依教科書層級的穩定知識整理，文獻年份與作者為標準引用；正式寫論文前，請回到原始文獻核對頁碼與版本。</p>
+</div></section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+ try{renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true}],throwOnError:false})}catch(e){}
+
+ const ids=['basics','ladder','rules','branches','discipline','methods','papers','cite','books'];
+ const btns=[...document.querySelectorAll('button.rd')];
+ const statusEl=document.getElementById('status'),pbar=document.getElementById('pbar');
+ let local=false,read={},ref=null,saving=false,pending=false,loaded=false;
+
+ function paint(){
+  let n=0;
+  for(const b of btns){const on=!!read[b.dataset.s];if(on)n++;b.setAttribute('aria-pressed',on);b.textContent=on?'已讀 ✓':'標記已讀';
+   const a=document.querySelector('#toc a[href="#'+b.dataset.s+'"]');if(a)a.classList.toggle('done',on)}
+  pbar.style.width=(n/ids.length*100)+'%';
+  return n;
+ }
+ function setStatus(t){statusEl.textContent='閱讀進度：'+paint()+'/'+ids.length+'節・'+t}
+ function stamp(){const d=new Date();return d.toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'})}
+
+ async function save(){
+  if(!ref){setStatus('未連上雲端，進度只在此畫面');return}
+  if(saving){pending=true;return}
+  saving=true;setStatus('儲存中…');
+  try{await ref.set({read,updated:Date.now()});setStatus((local?'已存在這台裝置（':'已同步到雲端（')+stamp()+'）')}
+  catch(e){setStatus('儲存失敗，稍後再試')}
+  saving=false;if(pending){pending=false;save()}
+ }
+ for(const b of btns)b.addEventListener('click',()=>{
+  const k=b.dataset.s;if(read[k])delete read[k];else read[k]=true;
+  if(!loaded&&ref){setStatus('等待雲端資料載入後再儲存');return}
+  save();
+ });
+ setStatus('連線中…');
+
+ (async()=>{
+  if(!window.claude||!claude.use){
+   const K='gt_guide_progress';
+   try{const v=JSON.parse(localStorage.getItem(K)||'{}');read={...v,...read}}catch(e){}
+   local=true;ref={set:async d=>{localStorage.setItem(K,JSON.stringify(d.read))}};loaded=true;
+   setStatus('進度儲存在這台裝置的瀏覽器');return}
+  const timer=setTimeout(()=>{if(!loaded)setStatus('雲端連線逾時，進度只在此畫面')},10000);
+  try{
+   const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
+   if(!db||!user){clearTimeout(timer);setStatus('未登入或無法使用雲端保存，進度只在此畫面');return}
+   const uid=await user.id();
+   ref=db.doc('data/users/'+uid+'/progress');
+   const snap=await ref.get();
+   clearTimeout(timer);
+   const local={...read};
+   if(snap.exists){const d=snap.data();read={...((d&&d.read)||{})}}
+   loaded=true;
+   const merged=Object.keys(local).some(k=>!read[k]);
+   Object.assign(read,local);
+   setStatus(snap.exists?'已從雲端載入':'尚無紀錄，標記後自動保存');
+   if(merged)save();
+  }catch(e){clearTimeout(timer);setStatus('雲端載入失敗，進度只在此畫面')}
+ })();
+}
+</script>
+</body>
+</html>
