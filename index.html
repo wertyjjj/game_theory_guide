@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>賽局理論完整導讀</title>
-<meta name="claude:search" content="一份整合版賽局理論學習筆記與跨學科知識地圖，從理性與效用的數學基礎、解概念階梯、12個生活與商業實戰法則，到四大進階分支、行為經濟學、19個跨界方法論與FinTech/AI論文研究設計與引用理論的方法。每節可標記已讀，閱讀進度自動保存。黑白灰配黃色重點的簡潔學術排版，像一本附公式與文獻的教科書導讀。">
+<meta name="claude:search" content="一份整合版賽局理論學習筆記與跨學科知識地圖，從理性與效用的數學基礎、解概念階梯、12個生活與商業實戰法則，到四大進階分支、行為經濟學、19個跨界方法論與FinTech/AI論文研究設計、引用理論的方法，以及Gibbons教科書的逐章導讀。每節可標記已讀，閱讀進度自動保存。黑白灰配黃色重點的簡潔學術排版，像一本附公式與文獻的教科書導讀。">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
@@ -73,7 +73,7 @@ nav.toc a.done{border-color:var(--ink)}nav.toc a:hover,nav.toc a:focus-visible{b
 @media(min-width:900px){nav.toc{position:sticky;top:0;z-index:5}}
 </style>
 <nav class="toc"><div class="wrap scroll" id="toc">
- <a href="#basics">1 基礎</a><a href="#ladder">2 解概念</a><a href="#rules">3 十二法則</a><a href="#branches">4 進階分支</a><a href="#discipline">5 學科與行為經濟</a><a href="#methods">6 十九方法論</a><a href="#papers">7 論文設計</a><a href="#cite">8 引用理論</a><a href="#books">9 書單</a>
+ <a href="#basics">1 基礎</a><a href="#ladder">2 解概念</a><a href="#rules">3 十二法則</a><a href="#branches">4 進階分支</a><a href="#discipline">5 學科與行為經濟</a><a href="#methods">6 十九方法論</a><a href="#papers">7 論文設計</a><a href="#cite">8 引用理論</a><a href="#books">9 書單</a><a href="#gibbons">10 Gibbons導讀</a>
 </div></nav>
 
 <style>
@@ -606,13 +606,121 @@ ul,ol{padding-inline-start:1.3em;margin:6px 0}li{margin:3px 0}
  <p class="ref">內容依教科書層級的穩定知識整理，文獻年份與作者為標準引用；正式寫論文前，請回到原始文獻核對頁碼與版本。</p>
 </div></section>
 
+<section class="part" id="gibbons"><div class="wrap">
+ <div class="head"><div><div class="no">第10部分</div><h2>Gibbons《A Primer in Game Theory》</h2></div><button class="rd" data-s="gibbons" aria-pressed="false">標記已讀</button></div>
+ <p class="intro">這本書只有四章，按「資訊是否完全」與「行動是否有先後」排成2×2，每章對應一個均衡概念。<mark>讀懂NE、SPNE、BNE、PBE這四個概念，就讀懂了這本書</mark>，也正好對應第2部分的解概念階梯。以下為重點整理，頁碼依中譯本《博弈論基礎》，PDF頁數約為書頁加3。</p>
+
+ <table class="mx" style="max-width:640px"><thead><tr><th></th><th>靜態（同時行動）</th><th>動態（序列行動）</th></tr></thead><tbody>
+  <tr><th>完全資訊</th><td>第1章：納許均衡（NE）</td><td>第2章：子賽局完美納許均衡（SPNE）</td></tr>
+  <tr><th>不完全資訊</th><td>第3章：貝氏納許均衡（BNE）</td><td>第4章：完美貝氏均衡（PBE）</td></tr>
+ </tbody></table>
+
+ <h3>建議讀法</h3>
+ <ol>
+  <li><b>第一輪（約2週）</b>：只讀理論小節（1.1、1.3、2.1.A、2.2.A、2.3.A–B、2.4、3.1、3.3、4.1、4.2.A、4.4）。每章開頭作者就說明，應用例子不是理解後續理論的必要前提。</li>
+  <li><b>第二輪</b>：讀應用例子，每個都自己寫一次報酬函數、求一次最佳反應。多數推導只差一階條件，動手算比看懂更重要。</li>
+  <li><b>第三輪</b>：做每章習題的前半，偏計算，足以檢驗理解。</li>
+ </ol>
+ <p class="ref">簡體譯名提醒：「博弈」即賽局、「納什」即納許、「戰略」即策略、「精煉」即完美（subgame-perfect）。完整對照見本節最後的術語表。</p>
+
+ <h3>第1章　完全資訊靜態賽局（書第1–42頁）</h3>
+ <p>核心結論：納許均衡比「重複剔除嚴格劣勢策略」更強，能對更多賽局給出明確預測，且在混合策略下幾乎一定存在。</p>
+ <ul>
+  <li><b>1.1.A 標準式（Normal Form，第2頁）</b>：賽局由參與者、策略空間S<sub>i</sub>、報酬函數u<sub>i</sub>構成，記為G = {S<sub>1</sub>,…,S<sub>n</sub>; u<sub>1</sub>,…,u<sub>n</sub>}。以囚徒困境開場。「同時行動」只要求行動時不知道別人選了什麼。</li>
+  <li><b>1.1.B 重複剔除嚴格劣勢策略（第3–6頁）</b>：理性的人不選嚴格劣勢策略。圖1.1.1到1.1.3示範逐步刪除。兩個缺點：刪到底等於假設理性是共同知識（Common Knowledge）；很多賽局根本刪不動（圖1.1.4）。</li>
+  <li><b>1.1.C 納許均衡（第6–11頁）</b>：若理論要給出唯一預測，它必須讓每人都願意照做，即每人的策略都是對他人策略的最佳回應（Best Response）。找法是在矩陣中對每個對手策略，把自己最佳回應的報酬畫底線，兩個數字都畫到線的格子就是均衡。兩性戰（Battle of the Sexes）說明均衡不一定唯一。</li>
+ </ul>
+ <table class="stack"><thead><tr><th>小節</th><th>模型</th><th>核心結果</th><th>讀的時候抓什麼</th></tr></thead><tbody>
+  <tr><td>1.2.A Cournot雙占（第11頁）</td><td>兩廠同時選產量，P = a − Q，邊際成本c</td><td>每廠產量(a−c)/3，總產量大於獨占的(a−c)/2</td><td>把最佳回應函數畫成兩條線，交點就是均衡；全書最重要的計算範本</td></tr>
+  <tr><td>1.2.B Bertrand雙占（第17頁）</td><td>兩廠同時定價，產品有差異：q<sub>i</sub> = a − p<sub>i</sub> + b·p<sub>j</sub></td><td>均衡價格p* = (a+c)/(2−b)</td><td>策略變數從產量換成價格，結果就不同</td></tr>
+  <tr><td>1.2.C 最終報價仲裁（第18頁）</td><td>公司與工會各報一個工資，仲裁者選較接近自己心中數字的那一個</td><td>雙方報價分處仲裁者偏好分配中位數的兩側，差距隨不確定性增大</td><td>報酬是期望值，為第3章鋪路</td></tr>
+  <tr><td>1.2.D 公地問題（第21頁）</td><td>n個農民同時決定放多少羊在共用草地</td><td>均衡羊隻總數多於社會最適</td><td>每人忽略對他人的外部性，即公地悲劇</td></tr>
+ </tbody></table>
+ <ul>
+  <li><b>1.3.A 混合策略（第23頁）</b>：猜硬幣（Matching Pennies）沒有純策略均衡。混合策略可解讀為對手對你會怎麼做的不確定性。均衡中混用的每個純策略期望報酬必須相同，計算時用「讓對手無差異」解出自己的機率。</li>
+  <li><b>1.3.B 存在性（第26頁）</b>：用最佳回應對應圖找交點；Nash（1950）定理保證任何有限賽局至少有一個納許均衡（可能是混合策略）。</li>
+ </ul>
+
+ <h3>第2章　完全資訊動態賽局（書第43–111頁）</h3>
+ <p>全書最長、最核心的一章。序列行動的賽局裡，納許均衡可能靠不可信的威脅撐住，因此需要子賽局完美納許均衡（SPNE），求法就是逆向歸納法（Backward Induction）。</p>
+ <ul>
+  <li><b>2.1.A 逆向歸納（第44頁）</b>：先算後動者對每種先動行動的最佳回應，再讓先動者在預期到回應下選擇。不可信威脅（Non-credible Threat）是真走到那一步時，執行反而對自己不利的威脅。</li>
+  <li><b>2.2.A 兩階段賽局（第55頁）</b>：第一階段有人先動，第二階段同時行動。先解第二階段的納許均衡，再代回第一階段。</li>
+  <li><b>2.3.A 兩階段重複賽局（第64頁）</b>：階段賽局（Stage Game）只有唯一NE時，有限次重複無法合作；有多個NE時，可用「最後一期改玩對你不利的均衡」當懲罰，支撐前期合作。</li>
+  <li><b>2.3.B 無限重複賽局（第69頁）</b>：引入貼現因子δ，也可解讀為「還會繼續的機率」。用觸發策略（Trigger Strategy），書中囚徒困境例子δ ≥ 1/4時合作即為子賽局完美。Friedman（1971）定理是無名氏定理（Folk Theorem）的一個版本。本節需慢讀。</li>
+  <li><b>2.4 擴展式與SPNE（第90–101頁）</b>：賽局樹、資訊集（Information Set）；動態賽局的策略是完整行動計畫。子賽局從單一節點開始且不切斷資訊集；SPNE要求在每一個子賽局都構成NE（Selten, 1965）。</li>
+ </ul>
+ <table class="stack"><thead><tr><th>小節</th><th>模型</th><th>核心結果</th><th>讀的時候抓什麼</th></tr></thead><tbody>
+  <tr><td>2.1.B Stackelberg雙占（第47頁）</td><td>廠商1先定產量，廠商2看到後再定</td><td>廠商1產量(a−c)/2，廠商2為(a−c)/4；先行者利潤較高</td><td>先動帶來承諾價值；廠商2多知道了資訊反而變差</td></tr>
+  <tr><td>2.1.C 工會廠商的工資與就業（第49頁）</td><td>工會先定工資，廠商再定雇用人數</td><td>結果無效率，雙方若能同時談工資與雇用都能更好</td><td>序列結構的效率代價</td></tr>
+  <tr><td>2.1.D 序列議價（第52頁）</td><td>輪流出價分一筆錢，每拖一期打折δ</td><td>三期版直接逆推；無限期先出價者分得1/(1+δ)（Rubinstein, 1982）</td><td>議價力來自耐心；利用「第3期起的賽局與原賽局相同」解無限期</td></tr>
+  <tr><td>2.2.B 銀行擠兌（第57頁）</td><td>Diamond &amp; Dybvig（1983）：存款人決定提前提款或等到期</td><td>兩個均衡：都不擠兌、都擠兌</td><td>擠兌只需要「怕別人先提」的預期；這是協調賽局</td></tr>
+  <tr><td>2.2.C 關稅與國際市場（第58頁）</td><td>兩國政府先定關稅，廠商再在兩市場Cournot競爭</td><td>均衡關稅為正，但自由貿易總福利更高</td><td>結構像囚徒困境；第二階段結果代入第一階段報酬的標準寫法</td></tr>
+  <tr><td>2.2.D 錦標賽（第61頁）</td><td>Lazear &amp; Rosen（1981）：先定冠亞軍獎金，員工再選努力</td><td>努力取決於獎金差距，而非水準</td><td>用相對排名誘發努力</td></tr>
+  <tr><td>2.3.C Cournot共謀（第80頁）</td><td>無限重複Cournot，用觸發策略維持平分獨占產量</td><td>δ ≥ 9/17時共謀可維持</td><td>套用2.3.B到連續策略；也介紹胡蘿蔔加棍子式懲罰（Abreu, 1986）</td></tr>
+  <tr><td>2.3.D 效率工資（第84頁）</td><td>Shapiro &amp; Stiglitz（1984）簡化版：偷懶被抓就開除</td><td>工資必須高到失去高薪的損失大於偷懶好處</td><td>高薪是讓認真工作可自我執行的誘因</td></tr>
+  <tr><td>2.3.E 時間一致的貨幣政策（第88頁）</td><td>Barro &amp; Gordon（1983）：央行事後有誘因製造意外通膨</td><td>單次賽局有通膨偏差；重複互動與聲譽可維持低通膨</td><td>事前最優與事後最優不一致</td></tr>
+ </tbody></table>
+
+ <h3>第3章　不完全資訊靜態賽局（書第112–136頁）</h3>
+ <p>處理「不確定對手報酬函數」的情況。Harsanyi（1967–68）把它改寫成「不知道對方是哪一種類型（Type）」，再對類型取期望值，得到貝氏納許均衡（BNE）。本章較短，但是拍賣理論、機制設計與第4章的基礎。</p>
+ <ul>
+  <li><b>3.1.A 不對稱資訊Cournot（第113頁）</b>：廠商2知道自己成本高或低，廠商1只知道機率。廠商2每種類型各自最佳化；廠商1對廠商2產量的期望值做最佳回應。</li>
+  <li><b>3.1.B 靜態貝氏賽局（第114頁）</b>：多了類型空間T<sub>i</sub>與信念p<sub>i</sub>(t<sub>−i</sub> | t<sub>i</sub>)。時序是「自然」先抽類型，每人只看到自己的，再同時行動。信念由共同先驗與貝氏法則算出。</li>
+  <li><b>3.1.C BNE定義（第117頁）</b>：策略是「類型→行動」的函數；每種類型的策略都使自己的期望報酬最大。</li>
+  <li><b>3.3 顯示原理（第129頁）</b>：任何機制的任何BNE結果，都能用一個「每人回報自己類型、且說真話是均衡」的直接機制重現，這種機制稱為誘因相容（Incentive-Compatible）。這是機制設計的出發點。</li>
+ </ul>
+ <table class="stack"><thead><tr><th>小節</th><th>模型</th><th>核心結果</th><th>讀的時候抓什麼</th></tr></thead><tbody>
+  <tr><td>3.2.A 再談混合策略（第119頁）</td><td>Harsanyi（1973）：兩性戰中給報酬加上只有自己知道的小擾動</td><td>每人玩純策略，擾動趨近0時BNE趨近原混合均衡</td><td>為「混合策略是對手的不確定性」提供正式依據</td></tr>
+  <tr><td>3.2.B 拍賣（第121頁）</td><td>第一價格密封拍賣，兩人估價均勻分配在[0,1]</td><td>線性均衡b(v) = v/2</td><td>在贏的機率與贏時賺多少之間取捨；先假設線性再驗證的解題技巧</td></tr>
+  <tr><td>3.2.C 雙向拍賣（第125頁）</td><td>Chatterjee &amp; Samuelson（1983）：買賣雙方同時報價</td><td>線性均衡下買方估價須高出賣方至少1/4才成交</td><td>資訊不對稱讓部分有效交易無法發生；Myerson &amp; Satterthwaite（1983）證明此環境下已無更有效率的機制</td></tr>
+ </tbody></table>
+
+ <h3>第4章　不完全資訊動態賽局（書第137–200頁）</h3>
+ <p>有先後順序且有人擁有私人資訊。後動者從先動者的行為推測其類型，先動者就會利用行為發出訊號。均衡概念是完美貝氏均衡（PBE），同時包含策略與信念，是資訊經濟學與財務理論最常用的一章。</p>
+ <ol>
+  <li><b>要求1</b>：每個資訊集上，行動者對自己身處哪個節點有信念。</li>
+  <li><b>要求2</b>：序列理性（Sequential Rationality），給定信念與他人後續策略，每一步都是最佳行動。</li>
+  <li><b>要求3</b>：均衡路徑上的信念由貝氏法則與均衡策略決定。</li>
+  <li><b>要求4</b>：均衡路徑外的信念，在可能時也要符合貝氏法則。</li>
+ </ol>
+ <p>路徑外事件機率為0，貝氏法則算不出，信念可以自由設定，這是多重均衡的來源，也是4.4節要處理的問題（4.1節，第139頁）。</p>
+ <ul>
+  <li><b>4.2.A 訊號賽局（第145頁）</b>：自然抽發送者（Sender）類型，發送者選訊息，接收者（Receiver）只看訊息再行動。均衡分為混同（Pooling）、分離（Separating）與部分混同（Hybrid）。書中「兩類型、兩訊息、兩行動」的抽象例子是練習PBE最好的範例。</li>
+  <li><b>4.4 再精煉（第182頁）</b>：要求5，若某訊息對某類型無論如何都不划算，看到時不應歸給該類型；要求6（均衡優勢）是更強的版本，即Cho &amp; Kreps（1987）的直覺標準（Intuitive Criterion）。應用到就業市場訊號時，只留下「高能力者用最少教育即可與低能力者區隔」的分離均衡。</li>
+ </ul>
+ <table class="stack"><thead><tr><th>小節</th><th>模型</th><th>核心結果</th><th>讀的時候抓什麼</th></tr></thead><tbody>
+  <tr><td>4.2.B 就業市場訊號（第150頁）</td><td>Spence（1973）：工人先選教育，雇主看教育開工資</td><td>混同、分離、部分混同均衡都可能存在，且各有很多個</td><td>訊號有效的關鍵是高能力者取得教育成本較低</td></tr>
+  <tr><td>4.2.C 公司投資與資本結構（第161頁）</td><td>Myers &amp; Majluf（1984）：企業家向外部投資人發行股權籌資</td><td>混同下好公司股權被低估，可能放棄正淨現值投資</td><td>資訊不對稱造成投資不足；融資順序理論的基礎</td></tr>
+  <tr><td>4.2.D 貨幣政策（第163頁）</td><td>Vickers（1986）：央行有強硬與寬鬆兩類型</td><td>強硬央行可能用更低通膨證明自己</td><td>2.3.E的不完全資訊版本，對照著讀</td></tr>
+  <tr><td>4.3.A 空談賽局（第165頁）</td><td>Crawford &amp; Sobel（1982）：訊息沒有成本</td><td>均衡呈區間式；偏好差距越大，區間越少、資訊越粗</td><td>可信度來自利益一致的程度；「沒人相信任何話」的均衡永遠存在</td></tr>
+  <tr><td>4.3.B 非對稱資訊下的序列議價（第171頁）</td><td>賣方不知買方估價，連續幾期出價</td><td>價格隨時間下降，高估價者早買</td><td>賣方用時間篩選買方；對照2.1.D</td></tr>
+  <tr><td>4.3.C 有限重複囚徒困境中的聲譽（第176頁）</td><td>Kreps, Milgrom, Roberts &amp; Wilson（1982）：對手有小機率是一報還一報型</td><td>期數夠多時，前面大部分期間都合作，接近結束才背叛</td><td>一點點不完全資訊就能支撐聲譽，修正2.3.A的結論</td></tr>
+ </tbody></table>
+
+ <h3>讀完全書應該會的事</h3>
+ <ul>
+  <li>把文字描述寫成標準式，並用畫底線法找出純策略均衡。</li>
+  <li>用一階條件解Cournot、Stackelberg，並用「讓對手無差異」解混合均衡。</li>
+  <li>推導無限重複囚徒困境中觸發策略成立的δ門檻。</li>
+  <li>畫出賽局樹與資訊集、找出所有子賽局，並判斷均衡是否依賴不可信威脅。</li>
+  <li>寫出靜態貝氏賽局的行動、類型、信念、報酬，並解出b(v) = v/2。</li>
+  <li>說出PBE四個要求，在兩類型訊號賽局中檢查混同與分離均衡，並用直覺標準排除不合理的混同均衡。</li>
+ </ul>
+
+ <h3>術語中英對照表</h3>
+ <div class="scroll"><table><thead><tr><th>書中譯名（簡體）</th><th>台灣常用譯名</th><th>English</th><th>一句話解釋</th><th>首見</th></tr></thead><tbody><tr><td>博弈论</td><td>賽局理論、博弈論</td><td>Game Theory</td><td>研究策略互動下理性決策的理論</td><td>全書</td></tr><tr><td>参与者</td><td>參與者、玩家</td><td>Player</td><td>做決策的個體</td><td>1.1</td></tr><tr><td>战略、战略空间</td><td>策略、策略空間</td><td>Strategy, Strategy Space</td><td>可選的行動計畫及其集合</td><td>1.1.A</td></tr><tr><td>收益、收益函数</td><td>報酬、報酬函數</td><td>Payoff, Payoff Function</td><td>每種策略組合下各人得到的效用</td><td>1.1.A</td></tr><tr><td>标准式表述</td><td>標準式、策略式</td><td>Normal Form / Strategic Form</td><td>用參與者、策略、報酬描述賽局</td><td>1.1.A</td></tr><tr><td>双变量矩阵</td><td>報酬矩陣、雙矩陣</td><td>Bi-matrix</td><td>每格兩個數字分別是兩人報酬</td><td>1.1.A</td></tr><tr><td>囚徒困境</td><td>囚徒困境</td><td>Prisoners' Dilemma</td><td>個人理性導致集體較差結果</td><td>1.1.A</td></tr><tr><td>严格劣战略</td><td>嚴格劣勢策略</td><td>Strictly Dominated Strategy</td><td>不論別人怎麼做都比另一策略差</td><td>1.1.B</td></tr><tr><td>重复剔除严格劣战略</td><td>重複剔除嚴格劣勢策略</td><td>Iterated Elimination of Strictly Dominated Strategies</td><td>一輪輪刪掉劣勢策略的解法</td><td>1.1.B</td></tr><tr><td>共同知识</td><td>共同知識</td><td>Common Knowledge</td><td>大家都知道、都知道大家知道……無限層</td><td>1.1.B</td></tr><tr><td>最优反应</td><td>最佳回應</td><td>Best Response</td><td>給定他人策略，使自己報酬最大的策略</td><td>1.1.C</td></tr><tr><td>纳什均衡</td><td>納許均衡</td><td>Nash Equilibrium</td><td>每人都是對他人的最佳回應</td><td>1.1.C</td></tr><tr><td>性别战</td><td>兩性戰</td><td>Battle of the Sexes</td><td>有兩個純策略均衡的協調賽局</td><td>1.1.C</td></tr><tr><td>古诺模型</td><td>Cournot模型</td><td>Cournot Model</td><td>廠商同時選產量的寡占模型</td><td>1.2.A</td></tr><tr><td>贝特兰德模型</td><td>Bertrand模型</td><td>Bertrand Model</td><td>廠商同時選價格的寡占模型</td><td>1.2.B</td></tr><tr><td>最后要价仲裁</td><td>最終報價仲裁</td><td>Final-Offer Arbitration</td><td>仲裁者只能從雙方報價中擇一</td><td>1.2.C</td></tr><tr><td>公共财产问题</td><td>公地問題、公地悲劇</td><td>Problem of the Commons</td><td>共用資源被過度使用</td><td>1.2.D</td></tr><tr><td>纯战略、混合战略</td><td>純策略、混合策略</td><td>Pure / Mixed Strategy</td><td>確定選一行動；或對行動給機率</td><td>1.3.A</td></tr><tr><td>猜硬币</td><td>猜硬幣</td><td>Matching Pennies</td><td>沒有純策略均衡的零和賽局</td><td>1.3.A</td></tr><tr><td>完美信息</td><td>完美資訊</td><td>Perfect Information</td><td>行動時看得到之前所有行動</td><td>2.1</td></tr><tr><td>逆向归纳法</td><td>逆向歸納法</td><td>Backward Induction</td><td>從最後一步往回推的解法</td><td>2.1.A</td></tr><tr><td>不可信威胁</td><td>不可信威脅</td><td>Non-credible Threat</td><td>真走到那一步時不會執行的威脅</td><td>2.1.A</td></tr><tr><td>斯塔克尔贝里模型</td><td>Stackelberg模型</td><td>Stackelberg Model</td><td>領導者先選產量的寡占模型</td><td>2.1.B</td></tr><tr><td>序贯谈判</td><td>序列議價</td><td>Sequential Bargaining</td><td>雙方輪流出價分配剩餘</td><td>2.1.D</td></tr><tr><td>子博弈</td><td>子賽局</td><td>Subgame</td><td>從單一節點開始、不切斷資訊集的部分賽局</td><td>2.2.A</td></tr><tr><td>子博弈精炼纳什均衡</td><td>子賽局完美納許均衡</td><td>Subgame-Perfect Nash Equilibrium (SPNE)</td><td>在每個子賽局都構成納許均衡</td><td>2.2.A</td></tr><tr><td>银行挤提</td><td>銀行擠兌</td><td>Bank Run</td><td>存款人競相提款的協調失敗</td><td>2.2.B</td></tr><tr><td>锦标赛</td><td>錦標賽</td><td>Tournament</td><td>依相對排名發獎金的誘因設計</td><td>2.2.D</td></tr><tr><td>重复博弈、阶段博弈</td><td>重複賽局、階段賽局</td><td>Repeated Game, Stage Game</td><td>同一賽局重複進行；每期進行的那個賽局</td><td>2.3.A</td></tr><tr><td>贴现因子</td><td>貼現因子</td><td>Discount Factor (δ)</td><td>未來報酬折算成現值的比率</td><td>2.3.B</td></tr><tr><td>触发战略</td><td>觸發策略</td><td>Trigger Strategy</td><td>一旦有人背叛就永遠懲罰</td><td>2.3.B</td></tr><tr><td>无名氏定理</td><td>無名氏定理</td><td>Folk Theorem</td><td>δ夠高時許多合作結果都能成為均衡</td><td>2.3.B</td></tr><tr><td>效率工资</td><td>效率工資</td><td>Efficiency Wage</td><td>高於市場的工資用來誘發努力</td><td>2.3.D</td></tr><tr><td>时间一致性</td><td>時間一致性</td><td>Time Consistency</td><td>事前最佳計畫在事後仍是最佳</td><td>2.3.E</td></tr><tr><td>扩展式表述</td><td>擴展式、賽局樹</td><td>Extensive Form, Game Tree</td><td>用樹狀圖描述行動順序與資訊</td><td>2.4.A</td></tr><tr><td>信息集</td><td>資訊集</td><td>Information Set</td><td>行動者分不出自己在哪個節點的節點集合</td><td>2.4.A</td></tr><tr><td>不完全信息</td><td>不完全資訊</td><td>Incomplete Information</td><td>至少有人不知道別人的報酬函數</td><td>第3章</td></tr><tr><td>类型</td><td>類型</td><td>Type</td><td>參與者的私人資訊，如成本或估價</td><td>3.1.B</td></tr><tr><td>推断、信念</td><td>信念</td><td>Belief</td><td>對他人類型或所在節點的機率判斷</td><td>3.1.B</td></tr><tr><td>贝叶斯法则</td><td>貝氏法則</td><td>Bayes' Rule</td><td>依新資訊更新機率的公式</td><td>3.1.B</td></tr><tr><td>贝叶斯纳什均衡</td><td>貝氏納許均衡</td><td>Bayesian Nash Equilibrium (BNE)</td><td>每種類型都最大化自己的期望報酬</td><td>3.1.C</td></tr><tr><td>拍卖、双向拍卖</td><td>拍賣、雙向拍賣</td><td>Auction, Double Auction</td><td>買方競價；買賣雙方同時報價</td><td>3.2.B–C</td></tr><tr><td>显示原理</td><td>顯示原理</td><td>Revelation Principle</td><td>任何均衡都能用誘因相容的直接機制重現</td><td>3.3</td></tr><tr><td>激励相容</td><td>誘因相容</td><td>Incentive Compatibility</td><td>說真話是自己的最佳選擇</td><td>3.3</td></tr><tr><td>精炼贝叶斯均衡</td><td>完美貝氏均衡</td><td>Perfect Bayesian Equilibrium (PBE)</td><td>策略在信念下序列理性，信念依貝氏法則更新</td><td>4.1</td></tr><tr><td>序贯理性</td><td>序列理性</td><td>Sequential Rationality</td><td>每一步都是給定信念下的最佳行動</td><td>4.1</td></tr><tr><td>均衡路径</td><td>均衡路徑</td><td>Equilibrium Path</td><td>均衡策略下實際會走到的節點</td><td>4.1</td></tr><tr><td>信号博弈</td><td>訊號賽局</td><td>Signaling Game</td><td>知情方先發訊息，不知情方再行動</td><td>4.2</td></tr><tr><td>混同均衡</td><td>混同均衡</td><td>Pooling Equilibrium</td><td>所有類型發同一訊息</td><td>4.2.A</td></tr><tr><td>分离均衡</td><td>分離均衡</td><td>Separating Equilibrium</td><td>不同類型發不同訊息</td><td>4.2.A</td></tr><tr><td>准分离均衡、杂合均衡</td><td>部分混同均衡</td><td>Hybrid / Semi-separating Equilibrium</td><td>部分類型混同、部分分離</td><td>4.2.A</td></tr><tr><td>空谈博弈</td><td>廉價談話賽局</td><td>Cheap-Talk Game</td><td>訊息沒有成本的訊號賽局</td><td>4.3.A</td></tr><tr><td>声誉</td><td>聲譽</td><td>Reputation</td><td>讓對手相信自己是某類型的長期效果</td><td>4.3.C</td></tr><tr><td>再精炼、直观标准</td><td>精煉、直覺標準</td><td>Refinement, Intuitive Criterion</td><td>排除不合理路徑外信念的額外要求</td><td>4.4</td></tr></tbody></table></div>
+ <p class="ref">部分譯名在不同簡體版本間略有出入，閱讀時以英文欄為準。</p>
+</div></section>
+
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
 <script>
 {
  try{renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true}],throwOnError:false})}catch(e){}
 
- const ids=['basics','ladder','rules','branches','discipline','methods','papers','cite','books'];
+ const ids=['basics','ladder','rules','branches','discipline','methods','papers','cite','books','gibbons'];
  const btns=[...document.querySelectorAll('button.rd')];
  const statusEl=document.getElementById('status'),pbar=document.getElementById('pbar');
  let local=false,read={},ref=null,saving=false,pending=false,loaded=false;
