@@ -15,26 +15,33 @@ let S = {q: {}, read: {}}, ref = null, busy = false, again = false, tm = 0, link
 const merge = (a, b) => { const o = {q: {...a.q}, read: {...a.read}}; for (const k of ['q', 'read']) for (const [i, v] of Object.entries((b && b[k]) || {})) if (v && (!o[k][i] || (v.t || 0) > (o[k][i].t || 0))) o[k][i] = {...v}; return o; };
 const st = (t, c = '') => { $('st').textContent = t; $('st').className = c; };
 const clock = () => { const d = new Date(); return pad(d.getHours()) + ':' + pad(d.getMinutes()); };
-let uid = null, local = null; try { local = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
-const keep = () => { try { localStorage.setItem(KEY, JSON.stringify({...S, uid})); } catch (e) {} };
+/* owner＝這台裝置上的紀錄屬於哪個帳號；沒連上雲端前是null，連上後歸給當時的帳號 */
+let owner = null; const T0 = Date.now(), stored = () => { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } };
+const absorb = d => { if (d && (!owner || !d.uid || d.uid === owner)) { S = merge(S, d); owner = owner || d.uid || null; } };
+const keep = () => { absorb(stored()); try { localStorage.setItem(KEY, JSON.stringify({...S, uid: owner})); } catch (e) {} };
+/* 有沒有雲端還沒收到的紀錄 */
+const ahead = c => ['q', 'read'].some(k => Object.entries(S[k]).some(([i, v]) => !(c && c[k] && c[k][i]) || (v.t || 0) > (c[k][i].t || 0)));
+absorb(stored());
 const push = async () => { if (!ref) return; if (busy) { again = true; return; } busy = true; st('儲存中…');
  try { const c = await ref.get(); S = merge(S, c.exists ? c.data() : null); await ref.set({q: S.q, read: S.read, t: Date.now()}); keep(); st('已存雲端' + clock(), 'ok'); }
  catch (e) { st('儲存失敗，點此重試', 'err'); }
  busy = false; if (again) { again = false; push(); } };
 /* 不在claude.ai上（例如GitHub Pages）時，只存這台裝置 */
 const solo = !(window.claude && window.claude.use);
-const save = () => { keep(); badge(); if (solo) { st('已存此裝置' + clock(), 'ok'); return; } if (!ref) return; st('儲存中…'); clearTimeout(tm); tm = setTimeout(push, 500); };
-const link = async () => { if (solo) { if (local) S = merge(S, local); st('進度存此裝置', 'ok'); paint(); return; } if (linking) return; linking = true; st('連線中…');
- const t = setTimeout(() => { if (!ref) st('雲端連線較慢，先存在此裝置'); }, 10000);
- try { const [db, us] = await Promise.all([window.claude?.use?.('db'), window.claude?.use?.('user')]), id = us ? await us.id() : null;
-  if (!db || !id) { if (local) { S = merge(S, local); } st('未連上雲端，點此重試', 'err'); }
-  else { uid = id; const r = db.doc('data/users/' + id + '/progress'), c = await r.get();
-   const dirty = Object.keys(S.q).length + Object.keys(S.read).length; if (local && local.uid === id) S = merge(S, local); const before = JSON.stringify(S);
-   S = merge(S, c.exists ? c.data() : null); ref = r; keep(); if (dirty || (!c.exists && before.length > 20) || (local && local.uid === id && JSON.stringify(merge(c.exists ? c.data() : {q: {}, read: {}}, S)) !== JSON.stringify(merge({q: {}, read: {}}, c.exists ? c.data() : null)))) push(); else st('雲端已同步', 'ok'); } }
- catch (e) { st('未連上雲端，點此重試', 'err'); }
+const save = () => { keep(); badge(); if (solo || !ref) { st(solo || linking ? '已存此裝置' + clock() : '已存此裝置，點此連雲端', solo ? 'ok' : linking ? '' : 'err'); return; } st('儲存中…'); clearTimeout(tm); tm = setTimeout(push, 500); };
+const link = async () => { if (solo) { st('進度存此裝置', 'ok'); paint(); return; } if (linking) return; linking = true; st('連線中…');
+ const t = setTimeout(() => { if (!ref) { linking = false; st('雲端連線較慢，點此重試', 'err'); } }, 10000);
+ try { const [db, us] = await Promise.all([window.claude.use('db'), window.claude.use('user')]), id = us ? await us.id() : null; if (!db || !id) throw 0;
+  const r = db.doc('data/users/' + id + '/progress'), c = await r.get(), d = c.exists ? c.data() : null;
+  if (owner && owner !== id) { const mine = k => Object.fromEntries(Object.entries(S[k]).filter(([, v]) => v.t >= T0)); S = {q: mine('q'), read: mine('read')}; } /* 換了帳號：只留這次開頁後的作答 */
+  owner = id; ref = r; S = merge(S, d); keep(); if (ahead(d)) push(); else st('雲端已同步', 'ok'); }
+ catch (e) { if (!ref) st('未連上雲端，點此重試', 'err'); }
  clearTimeout(t); linking = false; paint(); };
+/* 網路恢復或切回頁面時，自動補連、補傳 */
+const retry = () => { if (solo) return; if (!ref) link(); else if ($('st').classList.contains('err')) push(); };
+addEventListener('online', retry);
 $('st').addEventListener('click', () => { if ($('st').classList.contains('err')) ref ? push() : link(); });
-document.addEventListener('visibilitychange', async () => { if (document.hidden || !ref || busy) return; try { const c = await ref.get(); S = merge(S, c.exists ? c.data() : null); badge(); } catch (e) {} });
+document.addEventListener('visibilitychange', async () => { if (document.hidden) return; retry(); if (!ref || busy) return; try { const c = await ref.get(); S = merge(S, c.exists ? c.data() : null); badge(); } catch (e) {} });
 
 /* ---- 計分與複習排程：同一天重做只算練習；未到期答對不改日期 ---- */
 const gap = (s, w) => s && w >= 3 ? Math.ceil(IV[s] / 2) : IV[s];
