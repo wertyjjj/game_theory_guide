@@ -143,7 +143,7 @@ table{width:100%;border-collapse:collapse;font-size:15.5px;margin:12px 0}th,td{b
 <script>
 {
 const EC='https://wertyjjj.github.io/econometrics_guide/',GT='../';
-const s=(...a)=>a.map(n=>`<a href="#a${n}">統計${n}</a>`),e=(...a)=>a.map(n=>`<a href="${EC}#ch${n}">計量${n}</a>`),g=(...a)=>a.map(([h,t])=>`<a href="${GT}#${h}">賽局${t}</a>`);
+const s=(...a)=>a.map(n=>`<a href="#a${n}">統計${n}</a>`),e=(...a)=>a.map(n=>`<a target="_blank" rel="noopener" href="${EC}#ch${n}">計量${n}</a>`),g=(...a)=>a.map(([h,t])=>`<a target="_blank" rel="noopener" href="${GT}#${h}">賽局${t}</a>`);
 const U=[
 {n:1,l:['期望值與','條件平均'],t:'期望值與條件平均',p:[],w:'迴歸線、處理效果、期望報酬，全部都是某種平均。',q:'知道一個人的學歷後，你對他薪水的猜測該怎麼改？',m:'條件平均：拖動X的分組，看每組平均怎麼移動',f:[...s(4,5),...e(3,4),...g(['basics','1期望效用'])]},
 {n:2,l:['抽樣分配與','標準誤'],t:'抽樣分配與標準誤',p:[1],w:'標準誤就是「平均數這個估計值」自己的標準差，要先懂平均與變異。',q:'同一個母體抽兩次，為什麼平均不一樣？會差多少？',m:'抽樣分配：改母體形狀與樣本數，重複抽樣',f:[...s(7,8),...e('A2',15)]},
