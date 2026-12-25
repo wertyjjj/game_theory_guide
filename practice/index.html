@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>統計計量賽局串連練習</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#141414,#ecebe6);--mute:light-dark(#5b5b57,#a9a8a1);--plane:light-dark(#d8d8d4,#2b2b29);--soft:light-dark(#f1f1ee,#222220);--acc:#ffe600;--accink:#141414;--line:light-dark(#c9c9c4,#3a3a37)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 "Hanken Grotesk","Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:118px}.scroll{overflow-x:auto}.scroll a{flex:none}
+h1,h2,h3{line-height:1.2;font-weight:700;margin:0}h2{font-size:clamp(25px,4vw,36px);margin:0 0 12px}h3{font-size:19px}
+p{margin:8px 0}a{color:inherit;text-underline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+mark{background:var(--acc);color:var(--accink);padding:0 3px}
+section{padding:42px 0;border-bottom:1px solid var(--line)}section:nth-of-type(even){background:var(--soft)}
+.intro{max-width:46em;font-size:17px;margin-bottom:18px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<style>
+.sw{position:sticky;top:0;z-index:8;background:var(--ink)}
+.sw div{max-width:1180px;margin:0 auto;padding:5px 18px;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.sw a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:4px 8px;font-size:16px;line-height:1.25;font-weight:700;text-align:center;text-decoration:none;color:var(--bg);border:2px solid var(--bg)}
+.sw a[aria-current]{background:var(--acc);color:var(--accink);border-color:var(--acc)}
+.sw a:not([aria-current]):hover{background:var(--bg);color:var(--ink)}.sw a:focus-visible{outline:3px solid var(--acc);outline-offset:-6px}
+</style>
+<nav class="sw" aria-label="切換網頁"><div><a href="../" data-sw="practice">賽局導讀<span aria-hidden="true">⇄</span></a><a href="#" aria-current="page">三科串連練習</a></div></nav>
+<script>
+{const K='sw-practice',G='sw-go';try{const s=sessionStorage;document.querySelector('[data-sw]').addEventListener('click',()=>{s.setItem(K,JSON.stringify({h:location.hash,y:scrollY}));s.setItem(G,'1')});
+if(s.getItem(G)){s.removeItem(G);const m=JSON.parse(s.getItem(K)||'null');if(m){if(m.h)history.replaceState(null,'',m.h);addEventListener('load',()=>setTimeout(()=>scrollTo(0,m.y),350))}}}catch(e){}}
+</script>
+<style>
+.top{position:sticky;top:54px;z-index:6;background:var(--bg);border-bottom:2px solid var(--ink)}
+.top .wrap{display:flex;align-items:center;gap:4px;min-height:50px}
+.top a{text-decoration:none;font-weight:500;font-size:15px;padding:10px 9px;white-space:nowrap}
+.ul{font-size:13px;color:var(--mute);white-space:nowrap;margin-inline-start:6px}@media(max-width:560px){.ul{display:none}}@media(max-width:380px){main .eq{padding-inline:8px;font-size:15px}}.us{display:flex;flex:0 1 auto}.us a{min-width:38px;text-align:center}#st{flex:none}
+.top .wrap>a{flex:none}
+.top a[aria-current]{background:var(--acc);color:var(--accink)}.top a:hover{text-decoration:underline}
+#st{margin-inline-start:auto;font-family:inherit;font-weight:500;font-size:13px;line-height:1.4;color:var(--mute);background:none;border:0;padding:8px 0;text-align:end;min-height:44px}
+#st.err{color:var(--ink);text-decoration:underline;cursor:pointer}
+#st.ok::before,#st.err::before{content:"";display:inline-block;width:9px;height:9px;margin-inline-end:5px;border:1.5px solid var(--ink);background:var(--acc)}#st.err::before{background:none}
+</style>
+<div class="top"><div class="wrap"><a href="#map-view" data-v="map-view">地圖</a><a href="#review" data-v="review">複習<span id="due"></span></a><span class="ul">單元</span><div class="scroll us" id="us"></div><button id="st" type="button" aria-live="polite">連線中…</button></div></div>
+<main id="map-view">
+<style>
+.hero{background:var(--plane);padding:34px 0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-areas:"t m" "p m";grid-template-rows:auto 1fr;gap:20px 36px}
+.tt{grid-area:t}.hero h1{font-size:clamp(31px,5vw,48px);line-height:1.08}
+#map{grid-area:m;position:relative;height:698px}
+#map svg{position:absolute;inset:0;width:100%;height:100%}
+#map path{fill:none;stroke:var(--mute);stroke-width:1.2}#map path.on{stroke:var(--ink);stroke-width:3}
+#map button{position:absolute;font:500 14.5px/1.3 "Hanken Grotesk","Noto Sans TC",sans-serif;background:var(--bg);color:var(--ink);border:1.5px solid var(--ink);padding:2px 5px;cursor:pointer}
+#map button b{display:block;font-size:13px}
+#map button.pre{background:var(--ink);color:var(--bg)}#map button.sel{background:var(--acc);color:var(--accink);border-width:2.5px}
+#map .free{position:absolute;font-size:13.5px;line-height:1.5;color:var(--mute);margin:0}
+.panel{grid-area:p;align-self:start;background:var(--bg);border:1.5px solid var(--ink);padding:14px 16px}
+.panel p{margin:6px 0}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "m" "p";grid-template-rows:auto}.panel{position:sticky;bottom:8px;z-index:2;font-size:15px;line-height:1.55}}
+</style>
+<header class="hero"><div class="wrap">
+ <div class="tt"><h1>統計、計量、賽局的<br>學習地圖</h1>
+ <p>三份教材整理成14個單元。<mark>統計教你判斷雜訊，計量教你判斷因果，賽局告訴你該去檢驗什麼</mark>，最後在第14單元會合。點一個單元，會標出它的先修。</p><p id="tot" style="font-weight:700"></p></div>
+ <div id="map"></div>
+ <div class="panel" id="panel" aria-live="polite"></div>
+</div></header>
+
+<style>
+nav{background:var(--bg);border-bottom:2px solid var(--ink)}nav .wrap{display:flex;gap:6px;padding-block:8px}
+nav a{text-decoration:none;padding:9px 12px;font-weight:500;font-size:14.5px;white-space:nowrap}nav a:hover{background:var(--acc);color:var(--accink)}
+.rows{border-top:1.5px solid var(--ink)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1.5fr);gap:6px 24px;padding:14px 0;border-bottom:1px solid var(--line)}
+.row p{margin:0;font-size:15.5px}.row small{display:block;font-size:13px;color:var(--mute)}
+@media(max-width:760px){.row{grid-template-columns:minmax(0,1fr)}}
+</style>
+<nav><div class="wrap scroll"><a href="#gaps">缺漏</a><a href="#dups">重複</a><a href="#symbols">符號衝突</a><a href="#units">14個單元</a><a href="#rules">練習規格</a></div></nav>
+
+<section id="gaps"><div class="wrap"><h2>缺漏：三份教材之間斷掉的地方</h2>
+<p class="intro">各自讀都算完整，斷點多半在交界處。以下七項已在各單元補上。</p><div class="rows" id="g"></div></div></section>
+
+<section id="dups"><div class="wrap"><h2>重複：同一個概念只教一次</h2>
+<p class="intro">重複的部分在這裡合併成一次講解，之後的單元直接拿來用。</p><div class="rows" id="d"></div></div></section>
+
+<section id="symbols"><div class="wrap"><h2>符號衝突：同一個字母，意思不同</h2>
+<p class="intro">初學時最容易在這裡卡住。<mark>SSR在統計頁和計量頁的意思剛好相反</mark>，照公式代會算錯R²。</p><div class="rows" id="s"></div></div></section>
+
+<style>
+.unit{display:grid;grid-template-columns:58px minmax(0,1.2fr) minmax(0,1fr);gap:4px 20px;padding:18px 0;border-bottom:1px solid var(--line)}
+.unit .n{font-size:32px;font-weight:700;line-height:1;grid-row:span 2}
+.unit p{margin:4px 0;font-size:15.5px}.unit .src{color:var(--mute);font-size:14px}
+.stage{font-size:22px;margin:34px 0 0;padding-bottom:8px;border-bottom:1.5px solid var(--ink)}
+@media(max-width:760px){.unit{grid-template-columns:42px minmax(0,1fr)}.unit .n{font-size:25px;grid-row:span 4}}
+</style>
+<section id="units"><div class="wrap"><h2>14個單元與各自的模擬器</h2>
+<p class="intro">可以照號碼做。想換口味時，第1單元之後就能把賽局（10到13）和計量（2到9）穿插著學。14個單元都已開放。</p><div id="u"></div></div></section>
+
+<section id="rules"><div class="wrap"><h2>每個單元的規格</h2><div class="rows">
+<div class="row"><h3>講解順序</h3><p>生活情境的直覺→操作模擬器→公式→算一次給你看。</p><p>公式裡的每個符號都附一句白話。</p></div>
+<div class="row"><h3>題目</h3><p>每單元9題：基礎、應用、挑戰各3題。</p><p>每題附逐步詳解與常見錯誤；計算題用程式驗算後才放上來。</p></div>
+<div class="row"><h3>錯題複習</h3><p>答錯隔1天再考，之後每答對一次，間隔拉長為3、7、16、35天；再錯就回到1天。</p><p>同一題累計錯3次以上，間隔減半，並優先排在當天最前面。</p></div>
+<div class="row"><h3>儲存</h3><p>進度與錯題存在這台裝置的瀏覽器，換裝置不會同步。</p><p>右上角會顯示有沒有存好。</p></div>
+</div>
+<h3 style="margin-top:30px">這次先不收</h3><p class="intro">變異數分析、卡方、無母數、統計理論（UMVUE、概似比）、Logit、Fama-MacBeth、多重檢定、GMM與結構估計、合作賽局、演化賽局、行為賽局、19個方法論。它們不在三門課串起來的主幹上，原教材仍可單獨讀。</p>
+</div></section>
+
+</main>
+<style>
+.unithero .wrap{grid-template-areas:none;grid-template-rows:none;align-items:center}
+.unithero{border-bottom:1px solid var(--line)}
+.simbox{background:var(--bg);border:1.5px solid var(--ink);padding:16px}.simh{font-size:21px;margin:0}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 40px}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.eq{overflow-x:auto;padding:10px 14px;margin:12px 0;background:var(--bg);border-inline-start:4px solid var(--acc);font-size:17px}
+
+.sym{font-size:15px;color:var(--mute)}.sym b{color:var(--ink)}
+.note{border:1.5px solid var(--ink);padding:10px 14px;margin:12px 0;background:var(--bg)}
+.note b:first-child{background:var(--acc);color:var(--accink);padding:0 4px;margin-inline-end:6px}
+ul,ol{padding-inline-start:1.4em;margin:8px 0}li{margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:15.5px;margin:12px 0}th,td{border-bottom:1px solid var(--line);padding:6px 10px;text-align:left}th{background:var(--plane)}
+.chart{display:block;width:100%}.chart text{font:500 13px "Hanken Grotesk","Noto Sans TC",sans-serif;fill:var(--mute)}.chart text.b{fill:var(--ink);font-weight:700}
+.chart .dot{fill:var(--ink)}.chart .bar{fill:var(--acc);stroke:var(--ink);stroke-width:1.2}.chart .hb{fill:var(--mute);opacity:.6}.chart .pl{fill:none;stroke:var(--ink);stroke-width:2}.chart .pl.o{stroke-width:7}.chart .pl.y{stroke:var(--acc);stroke-width:4}.chart .pl.dash{stroke-dasharray:6 5}.chart .pl.thinl{stroke:var(--mute);stroke-width:1.4}.chart .pa{fill:var(--mute)}.chart .pn{fill:none;stroke:var(--line);stroke-width:1.5}.chart .pc{fill:none;stroke:var(--ink);stroke-width:1.5}.chart .pc.on1{fill:var(--acc)}.chart .zone{fill:var(--plane);opacity:.55}.chart .tn{stroke:var(--mute);stroke-width:1.5}.chart .to{stroke:var(--line);stroke-width:1.5;stroke-dasharray:4 4}.chart .tb{stroke:var(--ink);stroke-width:7}.chart .ty{stroke:var(--acc);stroke-width:4}.btn:disabled,.seg button:disabled{opacity:.4;cursor:default}.chart .hol2{fill:var(--bg);stroke:var(--ink);stroke-width:2}.chart text.who{font-size:15px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:3px}.chart .hol{fill:var(--bg);stroke:var(--mute);stroke-width:1.4}td.ob{font-weight:700}td.cf{color:var(--mute);opacity:.75}.pm{table-layout:fixed;text-align:center}.pm th,.pm td{text-align:center;border:1px solid var(--line);padding:8px 4px}.pm td{background:var(--bg)}.pm th:first-child{width:27%}.pm u{text-decoration-thickness:3px;text-underline-offset:4px;text-decoration-color:var(--ink);font-weight:700}.pm td.ne{outline:3px solid var(--ink);outline-offset:-3px}.py{display:flex;gap:4px;justify-content:center}.py input{width:46%;max-width:56px;height:42px;text-align:center;font-family:inherit;font-size:17px;font-weight:500;padding:0;border:1.5px solid var(--line);border-radius:0;background:var(--bg);color:var(--ink);appearance:textfield;-moz-appearance:textfield}.py input::-webkit-inner-spin-button,.py input::-webkit-outer-spin-button{appearance:none;margin:0}.py input.best{background:var(--acc);color:var(--accink);border-color:var(--ink);font-weight:700}.gs{font-family:inherit;font-size:13px;min-height:34px;margin-top:4px;padding:2px 4px;background:none;border:0;color:var(--mute);cursor:pointer;text-decoration:underline}.gs[aria-pressed=true]{color:var(--ink);font-weight:700}.gs:disabled{text-decoration:none;color:var(--ink);font-weight:700;cursor:default}.q .pm{max-width:440px}
+.btn.sw{min-height:40px;padding:4px 12px}input:disabled{opacity:.35}.chart .nd{fill:var(--bg);stroke:var(--ink);stroke-width:1.5}.chart .nd.y{fill:var(--acc)}.chart text.on{fill:var(--accink);font-weight:700}.chart .ed{stroke:var(--ink)}.chart .e0{stroke:var(--mute);stroke-dasharray:3 4}.chart .ah{fill:var(--ink)}.chart .l1{stroke:var(--ink);stroke-width:6;stroke-linecap:square}.chart .l2{stroke:var(--acc);stroke-width:3.4;stroke-linecap:square}.chart .thin{stroke:var(--mute);stroke-width:1;opacity:.6}.chart .pt{cursor:grab;touch-action:none;outline:none}.chart .pt:focus-visible .dot{stroke:var(--acc);stroke-width:4}.chart .sg{stroke:var(--ink)}.chart .ns{stroke:var(--mute);opacity:.55}.chart .zero{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:4 4}.chart .tail{fill:var(--ink);opacity:.75}.chart .cur{fill:none;stroke:var(--ink);stroke-width:2}.chart .ink{fill:var(--mute)}.chart .err{stroke:var(--mute);stroke-width:2}.chart .ax{stroke:var(--ink);stroke-width:1.5}.chart .grid{stroke:var(--line)}
+.sl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;margin:12px 0;font-weight:500;font-size:15.5px}.sl input{grid-column:1/-1;grid-row:2;width:100%;height:36px;margin:0;accent-color:var(--ink)}.sl output{font-weight:700}
+.read{min-height:52px}.read p{margin:6px 0}.big{font-size:32px;line-height:1.2;margin-inline:8px}
+.seg{display:flex;flex-wrap:wrap}.seg button,.btn{font-family:inherit;font-weight:500;font-size:15.5px;line-height:1.4;min-height:44px;padding:8px 14px;background:var(--bg);color:var(--ink);border:1.5px solid var(--ink);cursor:pointer}
+.seg button+button{margin-inline-start:-1.5px}.seg button[aria-pressed=true],.btn.go,.btn[aria-pressed=true]{background:var(--acc);color:var(--accink)}a.btn{display:inline-block;text-decoration:none}
+.lvl{font-size:22px;margin:30px 0 0;padding-bottom:8px;border-bottom:1.5px solid var(--ink)}
+.q{padding:20px 0;border-bottom:1px solid var(--line);max-width:820px}.q>p{font-size:17px;font-weight:500;margin:0 0 12px}.q small{color:var(--mute);font-weight:400;font-size:13.5px;display:block}
+.num{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.num input{font-family:inherit;font-weight:500;font-size:17px;line-height:1.4;width:130px;height:46px;padding:0 12px;border:1.5px solid var(--ink);border-radius:0;background:var(--bg);color:var(--ink)}
+.opts{display:grid;gap:8px}.opts button{text-align:start;font-family:inherit;font-weight:400;font-size:16px;line-height:1.4;min-height:46px;padding:9px 14px;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);cursor:pointer}
+.opts button:hover:enabled{border-color:var(--ink)}.opts button:disabled{cursor:default}.opts .r{background:var(--acc);color:var(--accink);border-color:var(--ink)}.opts .w{border:1.5px dashed var(--ink);text-decoration:line-through}
+.fb{margin-top:14px;border-inline-start:4px solid var(--ink);padding:2px 0 2px 16px}.fb.ok{border-color:var(--acc)}.fb>b{font-size:18px}
+.bar2{height:12px;background:var(--bg);border:1px solid var(--ink);max-width:420px}.bar2 i{display:block;height:100%;background:var(--acc)}
+</style>
+<main id="review" hidden></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js" defer></script>
+<script>
+{
+const EC='https://wertyjjj.github.io/econometrics_guide/',GT='../';
+const s=(...a)=>a.map(n=>`統計${n}`),e=(...a)=>a.map(n=>`<a href="${EC}#ch${n}">計量${n}</a>`),g=(...a)=>a.map(([h,t])=>`<a href="${GT}#${h}">賽局${t}</a>`);
+const U=[
+{n:1,l:['期望值與','條件平均'],t:'期望值與條件平均',p:[],w:'迴歸線、處理效果、期望報酬，全部都是某種平均。',q:'知道一個人的學歷後，你對他薪水的猜測該怎麼改？',m:'條件平均：拖動X的分組，看每組平均怎麼移動',f:[...s(4,5),...e(3,4),...g(['basics','1期望效用'])]},
+{n:2,l:['抽樣分配與','標準誤'],t:'抽樣分配與標準誤',p:[1],w:'標準誤就是「平均數這個估計值」自己的標準差，要先懂平均與變異。',q:'同一個母體抽兩次，為什麼平均不一樣？會差多少？',m:'抽樣分配：改母體形狀與樣本數，重複抽樣',f:[...s(7,8),...e('A2',15)]},
+{n:3,l:['信賴區間、檢定','兩組平均差'],t:'信賴區間、檢定與兩組平均差',p:[2],w:'檢定是把估計值除以標準誤，看離0有多遠。',q:'新版App的使用者多花了20元，是真的有效還是運氣？',m:'兩組比較：調效果大小與人數，看區間、p值與檢定力',f:[...s(9,10),...e(3,'A3',15)]},
+{n:4,l:['簡單迴歸'],t:'簡單迴歸',p:[1,3],w:'斜率描述條件平均怎麼隨X變動，斜率的t檢定沿用第3單元。',q:'一條線怎樣才算畫得最好？',m:'拖點配線：移動資料點，看斜率、殘差與R²即時改變',f:[...s(12),...e('A4',4)]},
+{n:5,l:['多元迴歸與','遺漏變數偏誤'],t:'多元迴歸與遺漏變數偏誤',p:[4],w:'偏誤的大小，等於漏掉的變數的效果乘上一條簡單迴歸的斜率。',q:'冰淇淋賣越多、溺水越多，問題出在哪？',m:'遺漏變數偏誤：調整兩條影響路徑的強度，看係數偏多少',f:e(5,8,13)},
+{n:6,l:['潛在結果與','隨機分派'],t:'潛在結果、選擇偏誤與隨機分派',p:[3,5],w:'選擇偏誤是遺漏變數的另一種說法；隨機分派後，兩組平均差就能當成因果效果。',q:'去補習的學生成績較高，補習有用嗎？',m:'選擇偏誤：讓人自己選或隨機分派，比較兩組差距',f:e(1,9,10)},
+{n:7,l:['固定效果','與DID'],t:'固定效果與DID',p:[6],w:'拿對照組的變化，代替看不到的「沒受處理會怎樣」。',q:'政策上路後業績變好，怎麼扣掉本來就會有的成長？',m:'DID：拖動對照組趨勢，看平行趨勢不成立時錯多少',f:e(16,18)},
+{n:8,l:['工具變數','IV'],t:'工具變數IV',p:[6],w:'只留下由外力造成的那部分X，把有偏誤的部分丟掉。',q:'抽籤決定誰拿到優惠券，但有人拿了不用，怎麼算效果？',m:'IV：調工具強度與排除限制，看弱工具怎麼失控',f:e(19)},
+{n:9,l:['斷點迴歸','RDD'],t:'斷點迴歸RDD',p:[6,8],w:'門檻附近近似隨機；模糊斷點就是把「過門檻」當成工具變數。',q:'59分和60分的人，能力真的有差嗎？',m:'RDD：調頻寬與曲線形狀，看跳躍估計怎麼變',f:e(20)},
+{n:10,l:['最佳回應與','納許均衡'],t:'最佳回應與納許均衡',p:[],w:'不需要先修，可以和第1單元同時開始。',q:'兩家店都知道不降價比較好，為什麼還是降了？',m:'報酬矩陣：自己改數字，自動標出最佳回應與均衡',f:g(['basics','1要素'],['ladder','2解概念'],['rules','3法則02到04'],['gibbons','10第1章'])},
+{n:11,l:['混合策略'],t:'混合策略',p:[1,10],w:'用期望值算「對手在兩個選項間沒差別」的機率。',q:'罰球永遠踢同一邊會怎樣？',m:'最佳回應曲線：拖動機率，找兩條曲線的交點',f:g(['ladder','2混合策略'],['gibbons','10第1章'])},
+{n:12,l:['序列賽局與','重複賽局'],t:'序列賽局與重複賽局',p:[10],w:'在每個後續局面都要求納許均衡，就能剔除嘴上說說的威脅。',q:'「你敢降價我就跟到底」，這句話可信嗎？',m:'賽局樹逆推，以及合作所需的耐心門檻δ',f:g(['rules','3法則05、06'],['gibbons','10第2章'])},
+{n:13,l:['不完全資訊','訊號與拍賣'],t:'不完全資訊、訊號與拍賣',p:[1,12],w:'看到對手的行動後更新信念，用的就是條件機率與貝氏定理。',q:'得標了，為什麼反而可能是壞消息？',m:'拍賣：改變競標人數，看出價與贏家的詛咒',f:[...s(3),...g(['rules','3法則07、10'],['branches','4訊號與甄別'],['gibbons','10第3、4章']),...e('B3')]},
+{n:14,l:['從賽局預測到因果檢驗'],t:'從賽局預測到因果檢驗',p:[7,8,9,13],w:'用賽局推出「誰變動時，結果往哪走」，再選一個設計去檢驗。',q:'理論說對手變多價格會降，資料裡怎麼證明？',m:'均衡資料：讓兩家店互相反應，看直接跑迴歸錯在哪',f:[...e('路',5,'B3').map(x=>x.replace('#ch路','#route').replace('計量路','計量學習路線')),...g(['papers','7從模型到假設'])]}];
+
+const G=[
+['兩組平均差的檢定','統計頁只教單一平均，沒有教兩組比較；計量頁卻直接使用「兩組平均差」。隨機實驗和DID都從這裡出發。','第3單元補上兩組差的標準誤。'],
+['條件平均的動手計算','統計頁和計量頁都說它很重要，但沒有讓你用一張小表逐組算出來的題目。','第1單元從分組平均開始。'],
+['混合策略怎麼算','賽局頁說明了「讓對手無差異」，只給猜硬幣的1/2，沒有不對稱的例子和列式過程。','第11單元逐步列式。'],
+['均衡答案怎麼來','Cournot產量(a−c)/3、拍賣出價v/2都只列出結果。計量頁的微分練習剛好夠用，但兩邊沒有連起來。','第13、14單元用這兩題示範推導。'],
+['互相反應造成的內生性','計量頁列出遺漏變數、反向因果、衡量誤差，沒有談雙方同時決定的情況。均衡資料天生如此：價格影響對手，對手也影響價格。','第14單元用兩家店模擬。'],
+['對手的反應會污染對照組','計量頁只在第23章簡短提到外溢（SUTVA），賽局頁沒有提。補貼A店，B店會跟著降價，B店就不再是乾淨的對照組。','第14單元接回DID。'],
+['多重均衡時資料怎麼解讀','賽局頁教了獵鹿賽局有兩個均衡，計量頁沒有處理「條件相同、結果不同」。','第14單元說明能推論到哪裡。']];
+const D=[
+['OLS斜率','統計5與12、計量4與A4與13，至少講了4次','集中在第4單元'],
+['信賴區間、p值、t檢定','統計9與10、計量3與13與A3','集中在第3單元，迴歸只換估計值'],
+['中央極限定理與標準誤','統計7、計量3與A2','集中在第2單元'],
+['不偏、一致、MSE','統計8、計量A1與A2','第2單元用模擬帶過，不走證明'],
+['貝氏定理','統計3、計量A1、賽局的完美貝氏均衡','第13單元用同一張表算'],
+['第一價格拍賣','賽局法則10與Gibbons第3章、計量B3','第13單元講出價，不進結構估計'],
+['因果推論簡介','計量1與5與10、賽局第6與第7部分','集中在第6單元']];
+const S=[
+['SSR','統計頁：迴歸解釋的變異，R²＝SSR/SST。計量A4：殘差的變異，R²＝1−SSR/SST。','不用縮寫，一律寫「解釋變異」與「殘差變異」'],
+['β','統計與計量A3：型二錯誤機率。其他章：迴歸係數。賽局：愧疚程度。','β只當迴歸係數，另一個寫「型二錯誤率」'],
+['δ','計量8：遺漏變數公式中的斜率。賽局：貼現因子（耐心）。','δ只當耐心，遺漏變數公式改用γ'],
+['α','統計：顯著水準。計量16：個體固定效果。賽局：嫉妒程度。','α只當顯著水準，固定效果用文字標明'],
+['1.96與t臨界值','計量頁多用1.96，統計例題自由度24時用2.064。','第3單元說明小樣本用t、大樣本才近似1.96']];
+const row=(a,sm)=>`<div class="row"><h3>${a[0]}</h3><p><small>${sm[0]}</small>${a[1]}</p><p><small>${sm[1]}</small>${a[2]}</p></div>`;
+const $=i=>document.getElementById(i);
+$('g').innerHTML=G.map(a=>row(a,['現況','怎麼補'])).join('');
+$('d').innerHTML=D.map(a=>row(a,['出現在','新網頁'])).join('');
+$('s').innerHTML=S.map(a=>row(a,['現況','統一寫法'])).join('');
+const by=n=>U[n-1];
+const SG={1:'統計地基',4:'迴歸',6:'因果推論',10:'賽局',14:'會合'};
+$('u').innerHTML=U.map(u=>`${SG[u.n]?`<h3 class="stage">${SG[u.n]}</h3>`:''}<div class="unit"><div class="n">${u.n}</div><div><h3>${u.t}</h3><p>${u.q}</p></div><p><b>模擬器</b>　${u.m}</p><p class="src">來源：${u.f.join('、')}</p><p class="src">先修：${u.p.length?u.p.map(x=>`${x}（${by(x).t}）`).join('、'):'無'}</p></div>`).join('');
+
+const map=$('map');
+map.innerHTML='<svg aria-hidden="true"></svg>'+U.map(u=>`<button type="button" id="n${u.n}" data-n="${u.n}"><b>${u.n}</b>${u.l.join('<br>')}</button>`).join('')+'<p class="free" id="free">賽局線不必等計量：第1和第10單元可以同時開始。</p>';
+const svg=map.querySelector('svg');let sel=1;
+const H=64,RH=90;
+const anc=n=>{const r=new Set(),go=x=>by(x).p.forEach(y=>{if(!r.has(y)){r.add(y);go(y)}});go(n);return r};
+const draw=()=>{const W=map.clientWidth;if(!W)return;const M=18,GU=30,cw=(W-2*M-GU)/2,tw=(W-2*M-28)/3,B={};
+ const put=(n,x,r,w)=>{const y=r*RH+2;B[n]={x,y,w,cx:x+w/2,cy:y+H/2,r:x+w,b:y+H};Object.assign($('n'+n).style,{left:x+'px',top:y+'px',width:w+'px',height:H+'px'})};
+ [1,2,3,4,5,6].forEach((n,i)=>put(n,M,i,cw));[10,11,12,13].forEach((n,i)=>put(n,M+cw+GU,i,cw));[7,8,9].forEach((n,i)=>put(n,M+i*(tw+14),6,tw));put(14,M,7,W-2*M);
+ Object.assign($('free').style,{left:M+cw+GU+'px',top:4*RH+6+'px',width:cw-6+'px'});
+ const v=(a,b)=>`M${B[a].cx},${B[a].b}V${B[b].y}`,side=(a,b,x)=>`M${x<B[a].cx?B[a].x:B[a].r},${B[a].cy}H${x}V${B[b].cy}H${x<B[b].cx?B[b].x:B[b].r}`,
+ gx=M+cw+GU/2,o=(a,b,xa,xb)=>`M${xa},${B[a].b}V${B[a].b+14}H${xb}V${B[b].y}`;
+ const E=[[1,2,v(1,2)],[2,3,v(2,3)],[3,4,v(3,4)],[4,5,v(4,5)],[5,6,v(5,6)],[10,11,v(10,11)],[12,13,v(12,13)],
+ [1,4,side(1,4,4)],[3,6,side(3,6,11)],[1,11,side(1,11,gx)],[1,13,side(1,13,gx)],[10,12,side(10,12,W-6)],[13,14,side(13,14,W-6)],
+ [6,7,o(6,7,B[6].cx,B[7].cx)],[6,8,o(6,8,B[6].cx,B[8].cx)],[6,9,o(6,9,B[6].cx,B[9].cx)],[8,9,`M${B[8].r},${B[8].cy}H${B[9].x}`],
+ [7,14,`M${B[7].cx},${B[7].b}V${B[14].y}`],[8,14,`M${B[8].cx},${B[8].b}V${B[14].y}`],[9,14,`M${B[9].cx},${B[9].b}V${B[14].y}`]];
+ const A=anc(sel),on=x=>x===sel||A.has(x);
+ svg.innerHTML='<defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0L8,4L0,8z" style="fill:var(--ink);stroke:none"/></marker></defs>'+E.sort((a,b)=>(on(a[0])&&on(a[1]))-(on(b[0])&&on(b[1]))).map(([a,b,d])=>`<path d="${d}" class="${on(a)&&on(b)?'on':''}" marker-end="url(#ar)"/>`).join('');
+ U.forEach(u=>{const k=$('n'+u.n);k.className=u.n===sel?'sel':A.has(u.n)?'pre':'';k.setAttribute('aria-pressed',u.n===sel)})};
+const show=()=>{const u=by(sel);$('panel').innerHTML=`<h3>${u.n}　${u.t}</h3><p>${u.q}</p><p><b>${u.p.length?'為什麼要先學'+u.p.join('、'):'起點'}</b>　${u.w}</p>${window.UNITS?.[sel]?`<a class="btn go" href="#u${sel}">開始第${sel}單元</a>`:''}`;draw()};
+map.addEventListener('click',ev=>{const k=ev.target.closest('button');if(k){sel=+k.dataset.n;show()}});
+const ro=new ResizeObserver(draw);ro.observe(map);show();window.redrawMap=show;
+}
+</script>
+<script src="u1.js"></script>
+<script src="u2.js"></script>
+<script src="u3.js"></script>
+<script src="u4.js"></script>
+<script src="u5.js"></script>
+<script src="u6.js"></script>
+<script src="u7.js"></script>
+<script src="u8.js"></script>
+<script src="u9.js"></script>
+<script src="u10.js"></script>
+<script src="u11.js"></script>
+<script src="u12.js"></script>
+<script src="u13.js"></script>
+<script src="u14.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

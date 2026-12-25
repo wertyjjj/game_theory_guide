@@ -26,6 +26,18 @@ mark{background:var(--acc);color:var(--accink);padding:0 3px}
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
+<style>
+.sw{position:sticky;top:0;z-index:8;background:var(--ink)}
+.sw div{max-width:1180px;margin:0 auto;padding:5px 18px;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.sw a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:4px 8px;font-size:16px;line-height:1.25;font-weight:700;text-align:center;text-decoration:none;color:var(--bg);border:2px solid var(--bg)}
+.sw a[aria-current]{background:var(--acc);color:var(--accink);border-color:var(--acc)}
+.sw a:not([aria-current]):hover{background:var(--bg);color:var(--ink)}.sw a:focus-visible{outline:3px solid var(--acc);outline-offset:-6px}
+</style>
+<nav class="sw" aria-label="切換網頁"><div><a href="#" aria-current="page">賽局導讀</a><a href="practice/" data-sw="guide">三科串連練習<span aria-hidden="true">⇄</span></a></div></nav>
+<script>
+{const K='sw-guide',G='sw-go';try{const s=sessionStorage;document.querySelector('[data-sw]').addEventListener('click',()=>{s.setItem(K,JSON.stringify({h:location.hash,y:scrollY}));s.setItem(G,'1')});
+if(s.getItem(G)){s.removeItem(G);const m=JSON.parse(s.getItem(K)||'null');if(m){if(m.h)history.replaceState(null,'',m.h);addEventListener('load',()=>setTimeout(()=>scrollTo(0,m.y),350))}}}catch(e){}}
+</script>
 
 <style>
 .hero{background:var(--plane);padding:40px 0 34px}
@@ -70,7 +82,7 @@ nav.toc{position:static;background:var(--bg);border-bottom:2px solid var(--ink)}
 nav.toc .wrap{display:flex;gap:6px;padding-block:8px}
 nav.toc a{text-decoration:none;padding:8px 12px;font-weight:500;font-size:14.5px;white-space:nowrap;border:1px solid transparent}
 nav.toc a.done{border-color:var(--ink)}nav.toc a:hover,nav.toc a:focus-visible{background:var(--acc);color:var(--accink)}
-@media(min-width:900px){nav.toc{position:sticky;top:0;z-index:5}}
+@media(min-width:900px){nav.toc{position:sticky;top:54px;z-index:5}html{scroll-padding-top:122px}}
 </style>
 <nav class="toc"><div class="wrap scroll" id="toc">
  <a href="#basics">1 基礎</a><a href="#ladder">2 解概念</a><a href="#rules">3 十二法則</a><a href="#branches">4 進階分支</a><a href="#discipline">5 學科與行為經濟</a><a href="#methods">6 十九方法論</a><a href="#papers">7 論文設計</a><a href="#cite">8 引用理論</a><a href="#books">9 書單</a><a href="#gibbons">10 Gibbons導讀</a>
@@ -503,7 +515,7 @@ ul,ol{padding-inline-start:1.3em;margin:6px 0}li{margin:3px 0}
 
  <h3>四種量化驗證路徑</h3>
  <table class="stack"><thead><tr><th>路徑</th><th>做法</th><th>範例</th><th>審稿人最常問</th></tr></thead><tbody>
-  <tr><td><b>計量與自然實驗</b></td><td>把抽象概念轉成代理變數，用真實市場數據檢定；或做結構式估計直接估模型參數</td><td>用Shannon熵量化財報複雜度、PEAD天數代表價格反應延遲，以面板迴歸檢定注意力低落時複雜文本是否延遲定價（Bernard &amp; Thomas, 1989；Hirshleifer, Lim &amp; Teoh, 2009）。用RDD或DID比較導入AI信用評分前後，分數門檻附近的違約率與核貸率</td><td>平行趨勢是否成立？代理變數是否真對應模型參數？</td></tr>
+  <tr><td><b>計量與自然實驗</b></td><td>把抽象概念轉成代理變數，用真實市場數據檢定；或做結構式估計直接估模型參數</td><td>用Shannon熵量化財報複雜度、PEAD天數代表價格反應延遲，以面板迴歸檢定注意力低落時複雜文本是否延遲定價（Bernard &amp; Thomas, 1989；Hirshleifer, Lim &amp; Teoh, 2009）。用DID比較導入AI信用評分前後的違約率與核貸率，或用RDD比較核貸分數門檻兩側的違約率</td><td>DID：平行趨勢是否成立？RDD：結果在門檻處是否平順接續、有沒有人操縱分數？代理變數是否真對應模型參數？</td></tr>
   <tr><td><b>多代理人模擬（ABM、MARL、LLM代理人）</b></td><td>極端事件樣本稀少時，建虛擬市場讓代理人互動產生數據</td><td>設L0（基本面）、L1（追漲殺跌）、L2（狙擊L1停損點）三類代理人，調資金比例跑10,000次蒙地卡羅，檢定波動聚集、VaR/CVaR與夏普比率。建銀行間網路模擬高中心性節點違約，測算滲流臨界閾值並比較AUC-ROC</td><td>參數如何校準？是否重現厚尾、波動聚集等典型事實？</td></tr>
   <tr><td><b>寫進演算法目標函數</b></td><td>把理論放進損失函數或決策規則，用回測與基準模型比較</td><td>依呆帳金額與客戶終身價值推導非對稱代價，比較預設門檻0.5與SDT最佳門檻的總期望利潤與PR-AUC。計算每家銀行加入前後全局AUC的邊際貢獻（近似Shapley），驗證分潤是否誘因相容</td><td>改善是否只來自調參？基準模型是否公平？</td></tr>
   <tr><td><b>隨機對照實驗（A/B測試、實驗室）</b></td><td>在介面中隨機分組，直接量測行為改變</td><td>對照組顯示紅綠即時損益，實驗組顯示長期配置達成率並在賣出虧損標的時提醒處分效應，追蹤6個月周轉率、處分效應係數PGR−PLR（Odean, 1998）與風險調整後報酬</td><td>外部效度？樣本數與檢定力是否事前計算？</td></tr>
