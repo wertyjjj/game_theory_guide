@@ -29,7 +29,7 @@ body: `
 <table><thead><tr><th>100家店</th><th>會降價</th><th>不降價</th></tr></thead><tbody><tr><td>缺錢30家</td><td>24</td><td>6</td></tr><tr><td>不缺錢70家</td><td>14</td><td>56</td></tr></tbody></table>
 <p>會降價的共38家，其中24家缺錢：24÷38≈<b>63%</b>。看到降價後，猜測從30%升到63%。</p>
 <div class="eq" data-tex="P(\\text{缺錢}\\mid\\text{降價})=\\frac{P(\\text{缺錢且降價})}{P(\\text{降價})}">P(缺錢｜降價)＝P(缺錢且降價)／P(降價)</div>
-<p class="sym">這就是統計頁第3章的貝氏定理。有先後順序又要更新猜測的均衡，叫<b>完美貝氏均衡（PBE）</b>。</p></div></div></section>
+<p class="sym">這就是<a href="#a3">附錄統計3</a>的貝氏定理。有先後順序又要更新猜測的均衡，叫<b>完美貝氏均衡（PBE）</b>。</p></div></div></section>
 
 <section><div class="wrap"><h2>什麼樣的訊號才可信</h2>
 <p class="intro">雇主看不出誰能力高，只好看學歷。高能力的人薪水60，低能力40（萬元）。讀書不會讓能力變強，但低能力的人讀起來比較辛苦：每年的代價，高能力2，低能力5。雇主規定讀滿幾年，才當你是高能力？</p>

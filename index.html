@@ -33,7 +33,7 @@ mark{background:var(--acc);color:var(--accink);padding:0 3px}
 .sw a[aria-current]{background:var(--acc);color:var(--accink);border-color:var(--acc)}
 .sw a:not([aria-current]):hover{background:var(--bg);color:var(--ink)}.sw a:focus-visible{outline:3px solid var(--acc);outline-offset:-6px}
 </style>
-<nav class="sw" aria-label="切換網頁"><div><a href="#" aria-current="page">賽局導讀</a><a href="practice/" data-sw="guide">三科串連練習<span aria-hidden="true">⇄</span></a></div></nav>
+<nav class="sw" aria-label="切換網頁"><div><a href="#" aria-current="page">賽局導讀</a><a href="practice/" data-sw="guide">延伸串連練習<span aria-hidden="true">⇄</span></a></div></nav>
 <script>
 {const K='sw-guide',G='sw-go';try{const s=sessionStorage;document.querySelector('[data-sw]').addEventListener('click',()=>{s.setItem(K,JSON.stringify({h:location.hash,y:scrollY}));s.setItem(G,'1')});
 if(s.getItem(G)){s.removeItem(G);const m=JSON.parse(s.getItem(K)||'null');if(m){if(m.h)history.replaceState(null,'',m.h);addEventListener('load',()=>setTimeout(()=>scrollTo(0,m.y),350))}}}catch(e){}}

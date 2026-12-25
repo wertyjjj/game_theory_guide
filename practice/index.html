@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>統計計量賽局串連練習</title>
+<title>延伸串連練習</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
 <style>
@@ -31,7 +31,7 @@ section{padding:42px 0;border-bottom:1px solid var(--line)}section:nth-of-type(e
 .sw a[aria-current]{background:var(--acc);color:var(--accink);border-color:var(--acc)}
 .sw a:not([aria-current]):hover{background:var(--bg);color:var(--ink)}.sw a:focus-visible{outline:3px solid var(--acc);outline-offset:-6px}
 </style>
-<nav class="sw" aria-label="切換網頁"><div><a href="../" data-sw="practice">賽局導讀<span aria-hidden="true">⇄</span></a><a href="#" aria-current="page">三科串連練習</a></div></nav>
+<nav class="sw" aria-label="切換網頁"><div><a href="../" data-sw="practice">賽局導讀<span aria-hidden="true">⇄</span></a><a href="#" aria-current="page">延伸串連練習</a></div></nav>
 <script>
 {const K='sw-practice',G='sw-go';try{const s=sessionStorage;document.querySelector('[data-sw]').addEventListener('click',()=>{s.setItem(K,JSON.stringify({h:location.hash,y:scrollY}));s.setItem(G,'1')});
 if(s.getItem(G)){s.removeItem(G);const m=JSON.parse(s.getItem(K)||'null');if(m){if(m.h)history.replaceState(null,'',m.h);addEventListener('load',()=>setTimeout(()=>scrollTo(0,m.y),350))}}}catch(e){}}
@@ -66,7 +66,7 @@ if(s.getItem(G)){s.removeItem(G);const m=JSON.parse(s.getItem(K)||'null');if(m){
 </style>
 <header class="hero"><div class="wrap">
  <div class="tt"><h1>統計、計量、賽局的<br>學習地圖</h1>
- <p>三份教材整理成14個單元。<mark>統計教你判斷雜訊，計量教你判斷因果，賽局告訴你該去檢驗什麼</mark>，最後在第14單元會合。點一個單元，會標出它的先修。</p><p id="tot" style="font-weight:700"></p></div>
+ <p>三份教材整理成14個單元。<mark>統計教你判斷雜訊，計量教你判斷因果，賽局告訴你該去檢驗什麼</mark>，最後在第14單元會合。點一個單元，會標出它的先修。</p><p id="tot" style="font-weight:700"></p><p>忘了統計觀念，隨時可以翻<a href="#a">附錄：統計講義14章</a>。</p></div>
  <div id="map"></div>
  <div class="panel" id="panel" aria-live="polite"></div>
 </div></header>
@@ -79,7 +79,7 @@ nav a{text-decoration:none;padding:9px 12px;font-weight:500;font-size:14.5px;whi
 .row p{margin:0;font-size:15.5px}.row small{display:block;font-size:13px;color:var(--mute)}
 @media(max-width:760px){.row{grid-template-columns:minmax(0,1fr)}}
 </style>
-<nav><div class="wrap scroll"><a href="#gaps">缺漏</a><a href="#dups">重複</a><a href="#symbols">符號衝突</a><a href="#units">14個單元</a><a href="#rules">練習規格</a></div></nav>
+<nav><div class="wrap scroll"><a href="#gaps">缺漏</a><a href="#dups">重複</a><a href="#symbols">符號衝突</a><a href="#units">14個單元</a><a href="#a">附錄</a><a href="#rules">練習規格</a></div></nav>
 
 <section id="gaps"><div class="wrap"><h2>缺漏：三份教材之間斷掉的地方</h2>
 <p class="intro">各自讀都算完整，斷點多半在交界處。以下七項已在各單元補上。</p><div class="rows" id="g"></div></div></section>
@@ -106,7 +106,7 @@ nav a{text-decoration:none;padding:9px 12px;font-weight:500;font-size:14.5px;whi
 <div class="row"><h3>錯題複習</h3><p>答錯隔1天再考，之後每答對一次，間隔拉長為3、7、16、35天；再錯就回到1天。</p><p>同一題累計錯3次以上，間隔減半，並優先排在當天最前面。</p></div>
 <div class="row"><h3>儲存</h3><p>進度與錯題存在這台裝置的瀏覽器，換裝置不會同步。</p><p>右上角會顯示有沒有存好。</p></div>
 </div>
-<h3 style="margin-top:30px">這次先不收</h3><p class="intro">變異數分析、卡方、無母數、統計理論（UMVUE、概似比）、Logit、Fama-MacBeth、多重檢定、GMM與結構估計、合作賽局、演化賽局、行為賽局、19個方法論。它們不在三門課串起來的主幹上，原教材仍可單獨讀。</p>
+<h3 style="margin-top:30px">這次先不收</h3><p class="intro">統計理論（UMVUE、概似比）、Logit、Fama-MacBeth、多重檢定、GMM與結構估計、合作賽局、演化賽局、行為賽局、19個方法論。它們不在三門課串起來的主幹上，原教材仍可單獨讀。變異數分析、卡方檢定、無母數方法沒有出題，入門講解在<a href="#a">附錄</a>第11、13、14章。</p>
 </div></section>
 
 </main>
@@ -143,7 +143,7 @@ table{width:100%;border-collapse:collapse;font-size:15.5px;margin:12px 0}th,td{b
 <script>
 {
 const EC='https://wertyjjj.github.io/econometrics_guide/',GT='../';
-const s=(...a)=>a.map(n=>`統計${n}`),e=(...a)=>a.map(n=>`<a href="${EC}#ch${n}">計量${n}</a>`),g=(...a)=>a.map(([h,t])=>`<a href="${GT}#${h}">賽局${t}</a>`);
+const s=(...a)=>a.map(n=>`<a href="#a${n}">統計${n}</a>`),e=(...a)=>a.map(n=>`<a href="${EC}#ch${n}">計量${n}</a>`),g=(...a)=>a.map(([h,t])=>`<a href="${GT}#${h}">賽局${t}</a>`);
 const U=[
 {n:1,l:['期望值與','條件平均'],t:'期望值與條件平均',p:[],w:'迴歸線、處理效果、期望報酬，全部都是某種平均。',q:'知道一個人的學歷後，你對他薪水的猜測該怎麼改？',m:'條件平均：拖動X的分組，看每組平均怎麼移動',f:[...s(4,5),...e(3,4),...g(['basics','1期望效用'])]},
 {n:2,l:['抽樣分配與','標準誤'],t:'抽樣分配與標準誤',p:[1],w:'標準誤就是「平均數這個估計值」自己的標準差，要先懂平均與變異。',q:'同一個母體抽兩次，為什麼平均不一樣？會差多少？',m:'抽樣分配：改母體形狀與樣本數，重複抽樣',f:[...s(7,8),...e('A2',15)]},
@@ -189,7 +189,7 @@ $('d').innerHTML=D.map(a=>row(a,['出現在','新網頁'])).join('');
 $('s').innerHTML=S.map(a=>row(a,['現況','統一寫法'])).join('');
 const by=n=>U[n-1];
 const SG={1:'統計地基',4:'迴歸',6:'因果推論',10:'賽局',14:'會合'};
-$('u').innerHTML=U.map(u=>`${SG[u.n]?`<h3 class="stage">${SG[u.n]}</h3>`:''}<div class="unit"><div class="n">${u.n}</div><div><h3>${u.t}</h3><p>${u.q}</p></div><p><b>模擬器</b>　${u.m}</p><p class="src">來源：${u.f.join('、')}</p><p class="src">先修：${u.p.length?u.p.map(x=>`${x}（${by(x).t}）`).join('、'):'無'}</p></div>`).join('');
+$('u').innerHTML=U.map(u=>`${SG[u.n]?`<h3 class="stage">${SG[u.n]}</h3>`:''}<div class="unit"><div class="n">${u.n}</div><div><h3>${u.t}</h3><p>${u.q}</p></div><p><b>模擬器</b>　${u.m}</p><p class="src">來源：${u.f.join('、')}</p><p class="src">先修：${u.p.length?u.p.map(x=>`${x}（${by(x).t}）`).join('、'):'無'}</p></div>`).join('')+'<h3 class="stage">附錄</h3><div class="unit"><div class="n">附</div><div><h3><a href="#a">統計講義</a></h3><p>忘了某個統計觀念時，回來查一章就好。</p></div><p><b>內容</b>　14章，各有白話說明、公式、例題、常見陷阱和兩題小測驗</p></div>';
 
 const map=$('map');
 map.innerHTML='<svg aria-hidden="true"></svg>'+U.map(u=>`<button type="button" id="n${u.n}" data-n="${u.n}"><b>${u.n}</b>${u.l.join('<br>')}</button>`).join('')+'<p class="free" id="free">賽局線不必等計量：第1和第10單元可以同時開始。</p>';
@@ -228,6 +228,7 @@ const ro=new ResizeObserver(draw);ro.observe(map);show();window.redrawMap=show;
 <script src="u12.js"></script>
 <script src="u13.js"></script>
 <script src="u14.js"></script>
+<script src="ap.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

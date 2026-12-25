@@ -2,7 +2,8 @@
 const $ = i => document.getElementById(i), UN = window.UNITS, IV = [1, 3, 7, 16, 35];
 const nums = Object.keys(UN).map(Number).sort((a, b) => a - b);
 nums.forEach(n => { const m = document.createElement('main'); m.id = 'u' + n; m.hidden = true; $('review').before(m); });
-$('us').innerHTML = nums.map(n => `<a href="#u${n}" data-v="u${n}" aria-label="第${n}單元${UN[n].title}">${n}</a>`).join('');
+{ const m = document.createElement('main'); m.id = 'a'; m.hidden = true; $('review').before(m); }
+$('us').innerHTML = nums.map(n => `<a href="#u${n}" data-v="u${n}" aria-label="第${n}單元${UN[n].title}">${n}</a>`).join('') + '<a href="#a" data-v="a">附錄</a>';
 const QS = {}; Object.entries(UN).forEach(([n, u]) => u.qs.forEach(q => { q.unit = n; QS[q.id] = q; }));
 const pad = n => String(n).padStart(2, '0'), ymd = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 const today = () => ymd(new Date()), plus = n => { const d = new Date(); d.setHours(12); d.setDate(d.getDate() + n); return ymd(d); };
@@ -76,7 +77,7 @@ const quiz = n => { const u = UN[n], box = $('u' + n).querySelector('.qz'); box.
  u.qs.forEach(q => { if (q.lv !== lv) { lv = q.lv; const h = document.createElement('h3'); h.className = 'lvl'; h.textContent = lv; box.append(h); } box.append(card(q, ++i)); }); };
 const tex = (root, k = 0) => { if (!window.katex) { if (k < 40) setTimeout(() => tex(root, k + 1), 250); return; } root.querySelectorAll('[data-tex]').forEach(e => { try { katex.render(e.dataset.tex, e, {displayMode: true}); } catch (x) {} }); };
 const build = n => { const u = UN[n], m = $('u' + n); if (built[n]) return; built[n] = 1;
- m.innerHTML = `<header class="hero unithero"><div class="wrap"><div>${u.hero}<div class="bar2"><i></i></div><p class="ps sym"></p></div><div class="simbox">${u.heroSim}</div></div></header>${u.body}<section><div class="wrap"><h2>練習題</h2><p class="intro">數字題可以填小數或分數。答錯會排進複習，隔天再考；同一天重做只算練習。</p><div class="qz"></div><p style="margin-top:24px"><button type="button" class="btn rd"></button> ${UN[+n + 1] ? `<a class="btn" href="#u${+n + 1}">下一單元：${UN[+n + 1].title}</a>` : '<a class="btn" href="#review">去複習錯題</a>'}</p></div></section>`;
+ m.innerHTML = `<header class="hero unithero"><div class="wrap"><div>${u.hero}<div class="bar2"><i></i></div><p class="ps sym"></p></div><div class="simbox">${u.heroSim}</div></div></header>${u.body}<section><div class="wrap"><h2>練習題</h2><p class="intro">數字題可以填小數或分數。答錯會排進複習，隔天再考；同一天重做只算練習。</p><div class="qz"></div><p style="margin-top:24px"><button type="button" class="btn rd"></button> ${UN[+n + 1] ? `<a class="btn" href="#u${+n + 1}">下一單元：${UN[+n + 1].title}</a>` : '<a class="btn" href="#review">去複習錯題</a> <a class="btn" href="#a">附錄：統計講義</a>'}</p></div></section>`;
  m.querySelector('.rd').addEventListener('click', () => { S.read[n] = {on: !(S.read[n] && S.read[n].on), t: Date.now()}; save(); prog(n); });
  u.init(m); quiz(n); prog(n); tex(m); };
 
@@ -90,13 +91,15 @@ const review = () => { const m = $('review'); queue = dueList(); const T = today
  nx.addEventListener('click', one); if (queue.length) one(); };
 
 /* ---- 分頁 ---- */
-let view = '';
-const route = () => { const h = location.hash.slice(1), v = h === 'review' || UN[h.slice(1)] && h[0] === 'u' ? h : 'map-view', same = v === view; view = v;
+let view = '', axb = 0;
+const tab = () => { const u = $('us'), c = u.querySelector('[aria-current]'); if (c) u.scrollLeft = c.offsetLeft - u.offsetLeft - (u.clientWidth - c.offsetWidth) / 2; };
+new ResizeObserver(tab).observe($('us'));
+const route = () => { const h = location.hash.slice(1), ch = /^a\d+$/.test(h), v = ch ? 'a' : h === 'a' || h === 'review' || UN[h.slice(1)] && h[0] === 'u' ? h : 'map-view', same = v === view; view = v;
  document.querySelectorAll('main').forEach(m => { m.hidden = m.id !== v; }); document.querySelectorAll('.top a').forEach(a => a.dataset.v === v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
- document.querySelector('.us [aria-current]')?.scrollIntoView({block: 'nearest', inline: 'center'});
- if (v === 'review') review(); else if (v !== 'map-view') { build(v.slice(1)); }
- if (v === 'map-view' && h && h !== v) $(h)?.scrollIntoView(); else if (!same || h === v) scrollTo(0, 0); };
-const paint = () => { badge(); Object.keys(built).forEach(n => { const f = document.activeElement; if (!(f && f.matches && f.matches('.num input'))) quiz(n); prog(n); }); if (view === 'review') review(); };
+ tab();
+ if (v === 'review') review(); else if (v === 'a') { if (!axb) { axb = 1; window.AX.init($('a'), {S: () => S, save}); } } else if (v !== 'map-view') { build(v.slice(1)); }
+ if (ch) $(h)?.scrollIntoView(); else if (v === 'map-view' && h && h !== v) $(h)?.scrollIntoView(); else if (!same || h === v) scrollTo(0, 0); };
+const paint = () => { badge(); Object.keys(built).forEach(n => { const f = document.activeElement; if (!(f && f.matches && f.matches('.num input'))) quiz(n); prog(n); }); if (axb) window.AX.paint(); if (view === 'review') review(); };
 addEventListener('hashchange', route);
 const hot = window.claude?.hot; hot?.snapshot?.(() => ({draft, view}));
 const start = d => { Object.assign(draft, d.draft || {}); window.redrawMap?.(); if (!location.hash && d.view && d.view !== 'map-view') history.replaceState(null, '', '#' + d.view); route(); link(); };
